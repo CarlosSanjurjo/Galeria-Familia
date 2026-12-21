@@ -1,4 +1,4 @@
-# Galería de la familia
+# Galería Torre de Hércules
 
 Una sala blanca para recorrer los cuadros de casa. Cada cuadro tiene su ficha con vuestra descripción y un texto ampliado con lo que se encuentra en internet (Wikipedia).
 

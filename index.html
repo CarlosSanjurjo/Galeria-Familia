@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<title>Galería de la familia</title>
+<title>Galería Torre de Hércules</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#f7f6f3">
@@ -241,7 +241,7 @@ input,textarea,select{font:inherit;color:inherit}
 <!-- Entrada -->
 <section id="login">
   <div class="mark"><div></div></div>
-  <h1>Galería de la familia</h1>
+  <h1>Galería Torre de Hércules</h1>
   <p>Los cuadros de casa, colgados en una sala tranquila. Entra con tu cuenta de Google: solo podrán verlos las personas con las que se haya compartido la carpeta de la galería.</p>
   <div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center">
     <button class="btn solid" id="btnLogin">
@@ -257,7 +257,7 @@ input,textarea,select{font:inherit;color:inherit}
 <!-- Sala -->
 <section id="app" class="hidden">
   <header id="topbar">
-    <h2><span id="galTitle">Galería de la familia</span><small id="galSub"></small></h2>
+    <h2><span id="galTitle">Galería Torre de Hércules</span><small id="galSub"></small></h2>
     <div class="tools">
       <button class="icon" id="btnIndex" title="Todos los cuadros"><svg viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="7" height="7"/><rect x="13.5" y="3.5" width="7" height="7"/><rect x="3.5" y="13.5" width="7" height="7"/><rect x="13.5" y="13.5" width="7" height="7"/></svg></button>
       <button class="icon hidden" id="btnAdd" title="Añadir un cuadro"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>
@@ -386,7 +386,7 @@ const state = {
   dataFile: null,    // {id, parents, canEdit}
   folderId: null,
   canEdit: false,
-  gal: { titulo: 'Galería de la familia', cuadros: [] },
+  gal: { titulo: 'Galería Torre de Hércules', cuadros: [] },
   urls: new Map(),   // fileId -> objectURL (solo en memoria)
   current: 0,
   editing: null, newPhoto: null, frame: 'sin', found: [],
@@ -484,7 +484,7 @@ async function startDrive() {
       busy('Creando la carpeta en tu Drive…');
       const folder = await driveCreate({ name: FOLDER_NAME, mimeType: 'application/vnd.google-apps.folder', description: 'Fotos y fichas de la galería familiar. Compártela solo con la familia.' });
       state.folderId = folder.id;
-      state.gal = { version: 1, titulo: 'Galería de la familia', creada: new Date().toISOString(), cuadros: [] };
+      state.gal = { version: 1, titulo: 'Galería Torre de Hércules', creada: new Date().toISOString(), cuadros: [] };
       const f = await driveCreate({ name: DATA_NAME, parents: [folder.id], mimeType: 'application/json' }, new Blob([JSON.stringify(state.gal)], { type: 'application/json' }));
       state.dataFile = { id: f.id, parents: [folder.id] };
       state.canEdit = true;
@@ -549,9 +549,9 @@ function renderHall() {
   const hall = $('#hall');
   $$('.bay,.empty', hall).forEach(n => n.remove());
   const list = state.gal.cuadros;
-  $('#galTitle').textContent = state.gal.titulo || 'Galería de la familia';
+  $('#galTitle').textContent = state.gal.titulo || 'Galería Torre de Hércules';
   $('#galSub').textContent = list.length ? `${list.length} ${list.length === 1 ? 'obra' : 'obras'}` : '';
-  document.title = state.gal.titulo || 'Galería de la familia';
+  document.title = state.gal.titulo || 'Galería Torre de Hércules';
   $('#nav').classList.toggle('hidden', !list.length);
   if (!list.length) {
     hall.insertAdjacentHTML('beforeend', `<div class="empty"><div class="frame">La sala está vacía</div>
@@ -1152,7 +1152,7 @@ async function startDemo() {
     ['campo', 900, 640, { titulo: 'Campos de Castilla', autor: 'J. Herrero', anio: '1989', tecnica: 'Acuarela', medidas: '30 × 42', ubicacion: 'Dormitorio', marco: 'blanco', descripcion: 'Una de las primeras acuarelas que compraron los padres.' }],
   ];
   busy('Preparando la demostración…');
-  state.gal = { titulo: 'Galería de la familia', cuadros: [] };
+  state.gal = { titulo: 'Galería Torre de Hércules', cuadros: [] };
   for (const [k, w, h, meta] of items) {
     const id = 'demo-' + k; DEMO_IMG[id] = await paintDemo(w * 7 + h, w, h, k);
     state.gal.cuadros.push({ id: uid(), ...meta, imagen: { web: id, original: id, w, h }, fuentes: [] });
