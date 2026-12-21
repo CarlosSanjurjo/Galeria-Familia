@@ -1,0 +1,1202 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Galería de la familia</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#f7f6f3">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Galería">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<script>
+/* =====================================================================
+   CONFIGURACIÓN
+   Pega aquí el "ID de cliente" de Google (ver README.md, paso 1).
+   No es una contraseña: solo identifica a esta app ante Google.
+   ===================================================================== */
+const GOOGLE_CLIENT_ID = '';
+</script>
+<style>
+:root{
+  --wall:#f9f9f7; --wall2:#efefec; --ink:#1d1c1a; --ink2:#6b6862; --ink3:#a19d95;
+  --line:#e4e1da; --accent:#8a6d3b; --card:#fff;
+  --serif:'Cormorant Garamond','Iowan Old Style',Georgia,serif;
+  --sans:Inter,system-ui,-apple-system,'Segoe UI',sans-serif;
+  --floor-h:20vh;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:var(--wall);color:var(--ink);font-family:var(--sans);font-weight:400;-webkit-font-smoothing:antialiased;overflow:hidden}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+input,textarea,select{font:inherit;color:inherit}
+.hidden{display:none!important}
+.serif{font-family:var(--serif)}
+
+/* ---------- Pantalla de entrada ---------- */
+#login{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:28px;padding:32px;text-align:center;
+  background:radial-gradient(ellipse 60% 45% at 50% 30%,#fff 0%,var(--wall) 70%)}
+#login .mark{width:92px;height:116px;border:7px solid #1d1c1a;padding:10px;background:#fff;box-shadow:0 14px 30px -12px rgba(0,0,0,.35)}
+#login .mark div{width:100%;height:100%;background:linear-gradient(160deg,#d9cdb4,#9b8a6a 55%,#5e5443)}
+#login h1{font-family:var(--serif);font-weight:400;font-size:clamp(38px,7vw,64px);letter-spacing:.01em;line-height:1}
+#login p{color:var(--ink2);max-width:420px;line-height:1.6;font-size:15px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:13px 22px;border-radius:999px;border:1px solid var(--ink);font-size:14px;font-weight:500;letter-spacing:.02em;transition:background .2s,color .2s}
+.btn.solid{background:var(--ink);color:#fff}
+.btn.solid:hover{background:#000}
+.btn:hover{background:var(--ink);color:#fff}
+.btn.ghost{border-color:var(--line)}
+.btn.ghost:hover{background:var(--wall2);color:var(--ink)}
+.btn.small{padding:8px 14px;font-size:13px}
+.btn.danger{border-color:#b4413a;color:#b4413a}
+.btn.danger:hover{background:#b4413a;color:#fff}
+.btn[disabled]{opacity:.45;pointer-events:none}
+#login .note{font-size:12.5px;color:var(--ink3);max-width:380px}
+#login .err{color:#b4413a;font-size:14px;max-width:440px;line-height:1.5}
+
+/* ---------- Sala ---------- */
+#app{position:fixed;inset:0}
+#topbar{position:absolute;top:0;left:0;right:0;z-index:20;display:flex;align-items:center;justify-content:space-between;padding:calc(14px + env(safe-area-inset-top)) 22px 14px;pointer-events:none}
+#topbar>*{pointer-events:auto}
+#topbar h2{font-family:var(--serif);font-weight:500;font-size:22px;letter-spacing:.02em}
+#topbar h2 small{display:block;font-family:var(--sans);font-size:10.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--ink3);font-weight:500;margin-top:2px}
+.tools{display:flex;gap:6px}
+.icon{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;color:var(--ink2);transition:background .2s,color .2s}
+.icon:hover{background:rgba(0,0,0,.05);color:var(--ink)}
+.icon svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+
+#hall{position:absolute;inset:0;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;display:flex;overscroll-behavior-x:contain}
+#hall::-webkit-scrollbar{display:none}
+#hall .floor{position:fixed;left:0;right:0;bottom:0;height:var(--floor-h);pointer-events:none;z-index:0;
+  background:linear-gradient(180deg,#d6d6d3 0,#e2e2df 2px,#dfdfdc 3px,#e7e7e4 35%,#eeeeec 100%)}
+#hall .floor:before{content:'';position:absolute;left:0;right:0;top:-1px;height:1px;background:#d2d2ce}
+#hall .floor:after{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 60% 80% at 50% 0,rgba(255,255,255,.55),transparent 70%)}
+.bay{position:relative;flex:0 0 auto;height:100%;scroll-snap-align:center;display:flex;align-items:center;justify-content:center;z-index:1}
+.bay.edge{flex-basis:12vw;scroll-snap-align:none}
+.bay .spot{position:absolute;top:0;left:50%;width:min(900px,120%);height:calc(100% - var(--floor-h));transform:translateX(-50%);pointer-events:none;
+  background:radial-gradient(ellipse 38% 52% at 50% 44%,rgba(255,255,255,.95),rgba(255,255,255,0) 70%)}
+.bay .lamp{position:absolute;top:0;left:50%;width:40px;height:10px;transform:translateX(-50%);background:linear-gradient(#cfcac0,#e2ded6);border-radius:0 0 5px 5px}
+.bay .lamp:after{content:'';position:absolute;left:50%;top:10px;width:2px;height:18px;margin-left:-1px;background:#d3cec5}
+.piece{position:relative;display:flex;align-items:flex-end;gap:34px;margin-top:calc(-1 * var(--floor-h) * .55)}
+.art{position:relative;cursor:zoom-in;transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+.art:hover{transform:translateY(-3px)}
+.art .canvas{position:relative;background:#e8e4dc;overflow:hidden}
+.art img{display:block;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .9s}
+.art img.on{opacity:1}
+.art .canvas:after{content:'';position:absolute;inset:0;box-shadow:inset 0 0 0 1px rgba(0,0,0,.06),inset 0 0 18px rgba(0,0,0,.08);pointer-events:none}
+.art.loading .canvas:before{content:'';position:absolute;inset:0;background:linear-gradient(100deg,transparent 30%,rgba(255,255,255,.6) 50%,transparent 70%);background-size:220% 100%;animation:shimmer 1.6s infinite}
+@keyframes shimmer{from{background-position:120% 0}to{background-position:-120% 0}}
+/* Marcos */
+.art{box-shadow:0 30px 40px -26px rgba(40,30,15,.45),0 10px 16px -10px rgba(40,30,15,.25)}
+.f-sin{box-shadow:0 22px 30px -22px rgba(40,30,15,.5),4px 6px 10px -6px rgba(40,30,15,.25)}
+.f-negro{border:9px solid #1b1a18;box-shadow:0 30px 40px -26px rgba(0,0,0,.5),inset 0 0 0 1px #000}
+.f-blanco{border:9px solid #fbfaf7;padding:clamp(14px,3vw,34px);background:#fdfcfa;box-shadow:0 30px 40px -26px rgba(0,0,0,.35),0 0 0 1px #e8e5de}
+.f-blanco .canvas{box-shadow:inset 1px 1px 3px rgba(0,0,0,.18)}
+.f-madera{border:14px solid;border-image:linear-gradient(135deg,#8a6240,#5e3f26 40%,#7b5434 60%,#4b3220) 1}
+.f-dorado{border:18px solid;border-image:linear-gradient(135deg,#e8d39a,#a98545 25%,#f1e0a8 45%,#8d6a31 70%,#d8bd7e) 1;box-shadow:0 30px 44px -24px rgba(60,40,10,.55),inset 0 0 0 2px rgba(80,55,15,.5)}
+.f-dorado .canvas{outline:3px solid #6e5427}
+.label{width:180px;padding:0;font-size:11.5px;line-height:1.6;color:var(--ink2);margin-bottom:2px;cursor:pointer;letter-spacing:.01em}
+.label b{display:block;font-weight:600;font-size:13px;line-height:1.35;color:var(--ink);margin-bottom:4px;letter-spacing:.005em}
+.label .who{color:var(--ink)}
+.label .more{display:inline-block;margin-top:8px;font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);white-space:nowrap}
+@media (max-width:760px){
+  .piece{flex-direction:column;align-items:center;gap:22px}
+  .label{width:auto;max-width:78vw;text-align:center;background:transparent;box-shadow:none;padding:0}
+}
+.empty{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;text-align:center;padding:30px;z-index:2;margin-top:calc(-1 * var(--floor-h) * .5)}
+.empty .frame{width:min(320px,60vw);aspect-ratio:4/3;border:1.5px dashed #cfcac0;display:grid;place-items:center;color:var(--ink3);font-family:var(--serif);font-style:italic;font-size:20px}
+
+#nav{position:absolute;left:0;right:0;bottom:calc(16px + env(safe-area-inset-bottom));z-index:20;display:flex;align-items:center;justify-content:center;gap:18px;pointer-events:none}
+#nav>*{pointer-events:auto}
+#nav .count{font-size:12px;letter-spacing:.2em;color:var(--ink2);min-width:74px;text-align:center;font-variant-numeric:tabular-nums}
+#nav .icon{background:rgba(255,255,255,.7);backdrop-filter:blur(6px);box-shadow:0 0 0 1px var(--line)}
+#nav .icon[disabled]{opacity:.3;pointer-events:none}
+
+/* ---------- Capas ---------- */
+.sheet{position:fixed;inset:0;z-index:50;background:rgba(247,246,243,.97);backdrop-filter:blur(10px);overflow:auto;opacity:0;pointer-events:none;transition:opacity .35s}
+.sheet.open{opacity:1;pointer-events:auto}
+.sheet .close{position:fixed;top:calc(12px + env(safe-area-inset-top));right:14px;z-index:5}
+
+/* Ficha */
+#detail .wrap{min-height:100%;display:grid;grid-template-columns:minmax(0,1.35fr) minmax(320px,1fr);gap:0}
+#detail .view{position:sticky;top:0;height:100vh;display:flex;align-items:center;justify-content:center;padding:60px 40px;background:var(--wall);overflow:hidden;cursor:zoom-in}
+#detail .view img{max-width:100%;max-height:100%;box-shadow:0 30px 50px -30px rgba(0,0,0,.45);transition:transform .25s ease-out;transform-origin:center}
+#detail .view.zoom{cursor:zoom-out}
+#detail .view.zoom img{transform:scale(2.4)}
+#detail .text{padding:84px 48px 80px;background:#fff;border-left:1px solid var(--line)}
+#detail .kicker{font-size:10.5px;letter-spacing:.24em;text-transform:uppercase;color:var(--ink3);margin-bottom:16px}
+#detail h3{font-family:var(--serif);font-weight:500;font-style:italic;font-size:clamp(32px,4vw,46px);line-height:1.05;margin-bottom:10px}
+#detail .artist{font-size:16px;font-weight:500;margin-bottom:28px}
+#detail .artist span{color:var(--ink2);font-weight:400}
+#detail dl{display:grid;grid-template-columns:auto 1fr;gap:9px 22px;font-size:13.5px;padding:20px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin-bottom:30px}
+#detail dt{color:var(--ink3);font-size:11px;letter-spacing:.14em;text-transform:uppercase;padding-top:2px}
+#detail .prose{font-family:var(--serif);font-size:20px;line-height:1.6;color:#2b2925}
+#detail .prose p+p{margin-top:14px}
+#detail h4{font-size:10.5px;letter-spacing:.24em;text-transform:uppercase;color:var(--accent);font-weight:500;margin:36px 0 14px}
+#detail .sources{font-size:12.5px;color:var(--ink2);line-height:1.7}
+#detail .sources a{color:var(--ink2)}
+#detail .actions{display:flex;gap:10px;margin-top:40px;flex-wrap:wrap}
+#detail .pager{display:flex;justify-content:space-between;margin-top:50px;padding-top:20px;border-top:1px solid var(--line);font-size:13px;color:var(--ink2)}
+#detail .pager button:hover{color:var(--ink)}
+@media (max-width:860px){
+  #detail .wrap{grid-template-columns:1fr}
+  #detail .view{position:relative;height:62vh;padding:56px 18px 20px}
+  #detail .text{padding:34px 24px 70px;border-left:0}
+}
+
+/* Índice */
+#index .inner{max-width:1180px;margin:0 auto;padding:80px 28px 60px}
+#index h3{font-family:var(--serif);font-weight:400;font-size:40px;margin-bottom:6px}
+#index .sub{color:var(--ink2);font-size:14px;margin-bottom:36px}
+#index .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(200px,40vw),1fr));gap:34px 26px}
+#index .cell{cursor:pointer;text-align:left}
+#index .thumb{aspect-ratio:1;background:#fff;display:flex;align-items:center;justify-content:center;padding:18px;box-shadow:0 0 0 1px var(--line);transition:box-shadow .2s}
+#index .cell:hover .thumb{box-shadow:0 0 0 1px var(--ink3),0 12px 24px -16px rgba(0,0,0,.3)}
+#index .thumb img{max-width:100%;max-height:100%;box-shadow:0 8px 14px -8px rgba(0,0,0,.4)}
+#index .cell b{display:block;font-family:var(--serif);font-style:italic;font-weight:500;font-size:18px;margin-top:12px;line-height:1.2}
+#index .cell span{font-size:12.5px;color:var(--ink2)}
+#index .order{display:flex;gap:4px;margin-top:6px}
+#index .search{width:100%;max-width:360px;padding:11px 16px;border:1px solid var(--line);border-radius:999px;background:#fff;margin-bottom:30px;outline:none}
+#index .search:focus{border-color:var(--ink3)}
+
+/* Formulario */
+#editor .inner{max-width:880px;margin:0 auto;padding:76px 26px 90px}
+#editor h3{font-family:var(--serif);font-weight:400;font-size:38px;margin-bottom:26px}
+.form{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px 20px}
+.form .full{grid-column:1/-1}
+.form label{display:flex;flex-direction:column;gap:7px;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink2);font-weight:500}
+.form input,.form textarea,.form select{text-transform:none;letter-spacing:0;font-size:15px;padding:11px 14px;border:1px solid var(--line);border-radius:10px;background:#fff;outline:none;font-weight:400;color:var(--ink)}
+.form textarea{min-height:110px;resize:vertical;line-height:1.55}
+.form textarea.long{min-height:220px}
+.form input:focus,.form textarea:focus,.form select:focus{border-color:var(--ink3)}
+.form .hint{font-size:12px;letter-spacing:0;text-transform:none;color:var(--ink3);font-weight:400}
+.photo{grid-column:1/-1;display:flex;gap:22px;align-items:center;padding:18px;border:1px dashed #cfcac0;border-radius:14px;background:#fff}
+.photo .pv{width:150px;height:150px;flex:none;display:grid;place-items:center;background:var(--wall);border-radius:8px;overflow:hidden;color:var(--ink3);font-size:12px;text-align:center}
+.photo .pv img{max-width:100%;max-height:100%}
+.photo p{font-size:13.5px;color:var(--ink2);line-height:1.5;margin-bottom:12px}
+.frames{display:flex;gap:10px;flex-wrap:wrap}
+.frames button{width:64px;padding:6px 0 4px;border-radius:10px;border:1px solid var(--line);background:#fff;font-size:11px;color:var(--ink2);display:flex;flex-direction:column;align-items:center;gap:5px;text-transform:none;letter-spacing:0}
+.frames button i{width:30px;height:24px;background:#d9cdb4;display:block}
+.frames button.on{border-color:var(--ink);color:var(--ink)}
+.frames .x-sin i{box-shadow:2px 2px 4px rgba(0,0,0,.25)}
+.frames .x-negro i{border:3px solid #1b1a18}
+.frames .x-blanco i{border:3px solid #fff;outline:1px solid #ddd;box-shadow:inset 0 0 0 4px #fdfcfa}
+.frames .x-madera i{border:4px solid #6e4b2e}
+.frames .x-dorado i{border:4px solid #c3a25f}
+.research{grid-column:1/-1;padding:20px;border-radius:14px;background:#fff;border:1px solid var(--line)}
+.research .head{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}
+.research .head p{font-size:13px;color:var(--ink2);line-height:1.5;max-width:520px}
+.results{display:flex;flex-direction:column;gap:12px;margin-top:16px}
+.form .result{display:flex;flex-direction:row;gap:14px;padding:14px;border-radius:10px;background:var(--wall);font-size:13.5px;line-height:1.55;color:#3a3833;cursor:pointer;text-transform:none;letter-spacing:0;font-weight:400}
+.result input{margin-top:4px;accent-color:var(--ink)}
+.result img{width:56px;height:56px;object-fit:cover;border-radius:6px;flex:none}
+.result>div{min-width:0;overflow-wrap:anywhere}
+.result b{display:block;color:var(--ink);font-weight:600;margin-bottom:3px}
+.result small{display:block;color:var(--ink3);font-size:11.5px;margin-top:4px}
+.form .bar{grid-column:1/-1;display:flex;gap:10px;justify-content:space-between;align-items:center;margin-top:10px;flex-wrap:wrap}
+
+@media (max-width:640px){.form{grid-template-columns:minmax(0,1fr)}.photo{flex-direction:column;align-items:flex-start}#index .grid{gap:26px 16px}#index .thumb{padding:10px}.demo-tag{bottom:calc(78px + env(safe-area-inset-bottom))!important;left:50%!important;transform:translateX(-50%)}}
+/* Recorte */
+#crop{position:fixed;inset:0;z-index:70;background:#1b1a18;color:#eee;display:flex;flex-direction:column}
+#crop .c-head{padding:calc(14px + env(safe-area-inset-top)) 22px 12px;font-size:13px;line-height:1.5;color:#bdb9b0}
+#crop .c-head b{display:block;color:#fff;font-size:15px;font-weight:500;margin-bottom:2px}
+#crop .c-body{flex:1;min-height:0;display:flex}
+#cStage{position:relative;flex:1;min-width:0;touch-action:none}
+#cCanvas{position:absolute;inset:0;cursor:crosshair;touch-action:none}
+#cLoupe{position:absolute;width:140px;height:140px;border-radius:50%;box-shadow:0 0 0 2px #fff,0 8px 24px rgba(0,0,0,.5);pointer-events:none}
+#crop .c-side{width:330px;flex:none;padding:18px 22px calc(18px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:16px;background:#232220;overflow:auto}
+#crop .c-pv{background:#f7f6f3;display:grid;place-items:center;padding:18px;min-height:170px}
+#crop .c-pv canvas{max-width:100%;max-height:260px;box-shadow:0 10px 18px -10px rgba(0,0,0,.45)}
+#crop .c-row{display:flex;gap:8px;flex-wrap:wrap}
+#crop .c-row.end{justify-content:flex-end;margin-top:auto}
+#crop .btn{border-color:#55524c;color:#eee}
+#crop .btn.solid{background:#fff;color:#111;border-color:#fff}
+#crop .btn.ghost:hover{background:#34322e;color:#fff}
+#crop .c-slider{display:flex;flex-direction:column;gap:6px;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#a9a59c}
+#crop input[type=range]{accent-color:#fff}
+#crop .c-check{font-size:13px;color:#d6d2c9;display:flex;gap:8px;align-items:center}
+#crop .c-note{font-size:12px;line-height:1.5;color:#8f8b83}
+@media (max-width:760px){
+  #crop .c-body{flex-direction:column}
+  #crop .c-side{width:auto;max-height:44vh;padding:12px 16px calc(12px + env(safe-area-inset-bottom));gap:10px}
+  #crop .c-pv{display:none}
+  #crop .c-head span{display:none}
+}
+/* Avisos */
+#toast{position:fixed;left:50%;bottom:calc(76px + env(safe-area-inset-bottom));transform:translate(-50%,20px);z-index:90;padding:12px 20px;border-radius:999px;background:var(--ink);color:#fff;font-size:13.5px;opacity:0;transition:.3s;pointer-events:none;max-width:90vw;text-align:center}
+#toast.on{opacity:1;transform:translate(-50%,0)}
+#busy{position:fixed;inset:0;z-index:95;display:grid;place-items:center;background:rgba(247,246,243,.75);backdrop-filter:blur(4px)}
+#busy div{display:flex;flex-direction:column;align-items:center;gap:16px;font-size:14px;color:var(--ink2)}
+#busy i{width:34px;height:34px;border:2px solid var(--line);border-top-color:var(--ink);border-radius:50%;animation:spin .9s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.demo-tag{position:fixed;left:18px;bottom:calc(22px + env(safe-area-inset-bottom));pointer-events:none;z-index:21;font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;padding:6px 12px;border-radius:999px;background:#fff;box-shadow:0 0 0 1px var(--line);color:var(--accent);white-space:nowrap}
+</style>
+</head>
+<body>
+
+<!-- Entrada -->
+<section id="login">
+  <div class="mark"><div></div></div>
+  <h1>Galería de la familia</h1>
+  <p>Los cuadros de casa, colgados en una sala tranquila. Entra con tu cuenta de Google: solo podrán verlos las personas con las que se haya compartido la carpeta de la galería.</p>
+  <div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center">
+    <button class="btn solid" id="btnLogin">
+      <svg width="18" height="18" viewBox="0 0 48 48"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="m6.3 14.7 6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>
+      Entrar con Google
+    </button>
+    <button class="btn ghost" id="btnDemo">Ver una demostración</button>
+  </div>
+  <div class="err hidden" id="loginErr"></div>
+  <div class="note">Las fotos no salen de vuestro Google Drive. Esta página no tiene servidor ni base de datos, y no guarda nada en el dispositivo.</div>
+</section>
+
+<!-- Sala -->
+<section id="app" class="hidden">
+  <header id="topbar">
+    <h2><span id="galTitle">Galería de la familia</span><small id="galSub"></small></h2>
+    <div class="tools">
+      <button class="icon" id="btnIndex" title="Todos los cuadros"><svg viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="7" height="7"/><rect x="13.5" y="3.5" width="7" height="7"/><rect x="3.5" y="13.5" width="7" height="7"/><rect x="13.5" y="13.5" width="7" height="7"/></svg></button>
+      <button class="icon hidden" id="btnAdd" title="Añadir un cuadro"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>
+      <button class="icon" id="btnOut" title="Salir"><svg viewBox="0 0 24 24"><path d="M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3M10 16l-4-4 4-4M6 12h10"/></svg></button>
+    </div>
+  </header>
+  <div id="hall"><div class="floor"></div></div>
+  <nav id="nav">
+    <button class="icon" id="prev" title="Anterior"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <div class="count" id="count"></div>
+    <button class="icon" id="next" title="Siguiente"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+  </nav>
+</section>
+
+<!-- Ficha -->
+<section class="sheet" id="detail">
+  <button class="icon close" data-close title="Cerrar"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+  <div class="wrap">
+    <div class="view" id="dView"><img id="dImg" alt=""></div>
+    <div class="text" id="dText"></div>
+  </div>
+</section>
+
+<!-- Índice -->
+<section class="sheet" id="index">
+  <button class="icon close" data-close title="Cerrar"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+  <div class="inner">
+    <h3>Todos los cuadros</h3>
+    <div class="sub" id="iSub"></div>
+    <input class="search" id="iSearch" placeholder="Buscar por título, autor, habitación…">
+    <div class="grid" id="iGrid"></div>
+  </div>
+</section>
+
+<!-- Formulario -->
+<section class="sheet" id="editor">
+  <button class="icon close" data-close title="Cerrar"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+  <div class="inner">
+    <h3 id="eTitle">Nuevo cuadro</h3>
+    <form class="form" id="eForm" autocomplete="off">
+      <div class="photo">
+        <div class="pv" id="ePv">Sin foto</div>
+        <div>
+          <p>Haz la foto con el móvil, lo más de frente posible y sin flash. Después marcas las cuatro esquinas del cuadro y la app lo recorta y lo endereza aquí mismo, en este dispositivo.</p>
+          <div style="display:flex;gap:8px;flex-wrap:wrap">
+            <label class="btn small" style="display:inline-flex;flex-direction:row;letter-spacing:.02em;text-transform:none;font-size:13px">Elegir foto<input type="file" accept="image/*" id="eFile" hidden></label>
+            <button type="button" class="btn small ghost hidden" id="eRecrop">Recortar de nuevo</button>
+          </div>
+        </div>
+      </div>
+      <label class="full">Título<input name="titulo" required placeholder="Paisaje de Cudillero"></label>
+      <label>Autor<input name="autor" placeholder="Nombre del pintor o pintora"></label>
+      <label>Año<input name="anio" placeholder="1964, hacia 1900…"></label>
+      <label>Técnica<input name="tecnica" placeholder="Óleo sobre lienzo" list="tecnicas"></label>
+      <label>Medidas (alto × ancho, cm)<input name="medidas" placeholder="60 × 80"><span class="hint">Con las medidas, los cuadros se cuelgan a escala entre sí.</span></label>
+      <label>Dónde está<input name="ubicacion" placeholder="Salón, casa de Gijón…"></label>
+      <label>Procedencia<input name="procedencia" placeholder="Regalo de boda de los abuelos…"></label>
+      <label class="full">Marco en la sala
+        <div class="frames" id="eFrames">
+          <button type="button" class="x-sin" data-f="sin"><i></i>Sin marco</button>
+          <button type="button" class="x-negro" data-f="negro"><i></i>Negro</button>
+          <button type="button" class="x-blanco" data-f="blanco"><i></i>Paspartú</button>
+          <button type="button" class="x-madera" data-f="madera"><i></i>Madera</button>
+          <button type="button" class="x-dorado" data-f="dorado"><i></i>Dorado</button>
+        </div>
+      </label>
+      <label class="full">Vuestra descripción<textarea name="descripcion" placeholder="Lo que sabéis del cuadro: quién lo compró, qué representa, alguna historia de familia…"></textarea></label>
+      <div class="research">
+        <div class="head">
+          <p><b style="color:var(--ink)">Ampliar con internet.</b> Busca el autor y la obra en Wikipedia y te propone textos para añadir. Solo se envían el título y el autor, nunca la foto.</p>
+          <button type="button" class="btn small" id="eSearch">Buscar información</button>
+        </div>
+        <div class="results" id="eResults"></div>
+      </div>
+      <label class="full">Sobre la obra y el autor<textarea class="long" name="ampliada" placeholder="Aquí se añade lo que encuentres en internet. Puedes editarlo a mano."></textarea></label>
+      <div class="bar">
+        <button type="button" class="btn danger small hidden" id="eDelete">Quitar de la galería</button>
+        <span></span>
+        <div style="display:flex;gap:10px">
+          <button type="button" class="btn ghost" data-close>Cancelar</button>
+          <button type="submit" class="btn solid" id="eSave">Colgar en la galería</button>
+        </div>
+      </div>
+    </form>
+    <datalist id="tecnicas"><option>Óleo sobre lienzo</option><option>Óleo sobre tabla</option><option>Acuarela</option><option>Acrílico sobre lienzo</option><option>Gouache</option><option>Pastel</option><option>Carboncillo</option><option>Grabado</option><option>Litografía</option><option>Serigrafía</option><option>Técnica mixta</option><option>Fotografía</option></datalist>
+  </div>
+</section>
+
+
+<!-- Recorte -->
+<section id="crop" class="hidden">
+  <div class="c-head">
+    <div><b>Recortar y enderezar</b><span>Arrastra los cuatro puntos a las esquinas del cuadro. Por dentro del marco si quieres el marco de la sala; por fuera si quieres conservar el vuestro.</span></div>
+  </div>
+  <div class="c-body">
+    <div id="cStage"><canvas id="cCanvas"></canvas><canvas id="cLoupe" class="hidden"></canvas></div>
+    <aside class="c-side">
+      <div class="c-pv"><canvas id="cPreview"></canvas></div>
+      <div class="c-row"><button type="button" class="btn small ghost" id="cAuto">Detectar el cuadro</button><button type="button" class="btn small ghost" id="cFull">Foto entera</button></div>
+      <label class="c-slider">Luz<input type="range" id="cLuz" min="-40" max="40" value="0"></label>
+      <label class="c-slider">Contraste<input type="range" id="cCon" min="-40" max="40" value="0"></label>
+      <label class="c-check" id="cAspectRow"><input type="checkbox" id="cAspect"> Ajustar a las medidas reales</label>
+      <p class="c-note">La foto se procesa en este dispositivo. No se envía a ningún sitio hasta que guardas, y entonces solo va a vuestro Drive.</p>
+      <div class="c-row end"><button type="button" class="btn small ghost" id="cCancel">Cancelar</button><button type="button" class="btn small solid" id="cOk">Usar este recorte</button></div>
+    </aside>
+  </div>
+</section>
+<div id="toast"></div>
+<div id="busy" class="hidden"><div><i></i><span id="busyMsg">Un momento…</span></div></div>
+
+<script>
+'use strict';
+const $ = (s, el = document) => el.querySelector(s);
+const $$ = (s, el = document) => [...el.querySelectorAll(s)];
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const paras = s => String(s || '').split(/\n\s*\n|\n/).map(t => t.trim()).filter(Boolean).map(t => `<p>${esc(t)}</p>`).join('');
+const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+
+const DATA_NAME = 'galeria-familiar.json';
+const FOLDER_NAME = 'Galería familiar';
+const SCOPES = 'https://www.googleapis.com/auth/drive.readonly https://www.googleapis.com/auth/drive.file';
+
+const state = {
+  mode: null,        // 'drive' | 'demo'
+  token: null, tokenExp: 0,
+  dataFile: null,    // {id, parents, canEdit}
+  folderId: null,
+  canEdit: false,
+  gal: { titulo: 'Galería de la familia', cuadros: [] },
+  urls: new Map(),   // fileId -> objectURL (solo en memoria)
+  current: 0,
+  editing: null, newPhoto: null, frame: 'sin', found: [],
+};
+
+function toast(msg, ms = 2600) {
+  const t = $('#toast'); t.textContent = msg; t.classList.add('on');
+  clearTimeout(toast._t); toast._t = setTimeout(() => t.classList.remove('on'), ms);
+}
+function busy(msg) { $('#busyMsg').textContent = msg || 'Un momento…'; $('#busy').classList.toggle('hidden', !msg); }
+
+/* =================== Google: entrada =================== */
+let tokenClient = null, tokenWaiter = null;
+function loadGis() {
+  return new Promise((res, rej) => {
+    if (window.google?.accounts?.oauth2) return res();
+    const s = document.createElement('script');
+    s.src = 'https://accounts.google.com/gsi/client'; s.async = true;
+    s.onload = res; s.onerror = () => rej(new Error('No se pudo cargar el acceso de Google. ¿Hay conexión?'));
+    document.head.appendChild(s);
+  });
+}
+async function getToken(interactive) {
+  if (state.token && Date.now() < state.tokenExp - 60000) return state.token;
+  await loadGis();
+  if (!tokenClient) {
+    tokenClient = google.accounts.oauth2.initTokenClient({
+      client_id: GOOGLE_CLIENT_ID, scope: SCOPES,
+      callback: r => {
+        const w = tokenWaiter; tokenWaiter = null;
+        if (r.error) return w?.rej(new Error(r.error_description || r.error));
+        state.token = r.access_token; state.tokenExp = Date.now() + (r.expires_in || 3600) * 1000;
+        sessionStorage.setItem('gal-ok', '1');
+        w?.res(state.token);
+      },
+      error_callback: e => { const w = tokenWaiter; tokenWaiter = null; w?.rej(new Error(e.type === 'popup_closed' ? 'Se cerró la ventana de Google.' : 'Google no permitió la entrada.')); },
+    });
+  }
+  return new Promise((res, rej) => {
+    tokenWaiter = { res, rej };
+    tokenClient.requestAccessToken({ prompt: interactive ? '' : 'none' });
+  });
+}
+async function api(url, opts = {}, retry = true) {
+  const token = await getToken(true);
+  const r = await fetch(url, { ...opts, headers: { ...(opts.headers || {}), Authorization: 'Bearer ' + token } });
+  if (r.status === 401 && retry) { state.token = null; return api(url, opts, false); }
+  if (!r.ok) {
+    let m = r.status + ''; try { m = (await r.json()).error.message; } catch {}
+    throw new Error('Google Drive: ' + m);
+  }
+  return r;
+}
+const DRIVE = 'https://www.googleapis.com/drive/v3/files';
+const UPLOAD = 'https://www.googleapis.com/upload/drive/v3/files';
+
+async function driveFind(q, fields = 'files(id,name,parents,capabilities(canEdit,canAddChildren))') {
+  const u = `${DRIVE}?q=${encodeURIComponent(q)}&fields=${encodeURIComponent(fields)}&spaces=drive&includeItemsFromAllDrives=true&supportsAllDrives=true&pageSize=20`;
+  return (await (await api(u)).json()).files || [];
+}
+async function driveCreate(meta, blob) {
+  if (!blob) {
+    return (await api(`${DRIVE}?fields=id&supportsAllDrives=true`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(meta) })).json();
+  }
+  const b = 'gal' + uid();
+  const body = new Blob([
+    `--${b}\r\nContent-Type: application/json; charset=UTF-8\r\n\r\n${JSON.stringify(meta)}\r\n--${b}\r\nContent-Type: ${blob.type || 'application/octet-stream'}\r\n\r\n`,
+    blob, `\r\n--${b}--`]);
+  return (await api(`${UPLOAD}?uploadType=multipart&fields=id&supportsAllDrives=true`, { method: 'POST', headers: { 'Content-Type': 'multipart/related; boundary=' + b }, body })).json();
+}
+async function driveWriteJson(id, obj) {
+  await api(`${UPLOAD}/${id}?uploadType=media&supportsAllDrives=true`, { method: 'PATCH', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(obj, null, 1) });
+}
+async function driveReadJson(id) { return (await api(`${DRIVE}/${id}?alt=media&supportsAllDrives=true`)).json(); }
+async function driveTrash(id) {
+  try { await api(`${DRIVE}/${id}?supportsAllDrives=true`, { method: 'PATCH', headers: { 'Content-Type': 'application/json' }, body: '{"trashed":true}' }); } catch (e) { console.warn(e); }
+}
+
+async function startDrive() {
+  state.mode = 'drive';
+  busy('Abriendo la galería…');
+  try {
+    await getToken(true);
+    let files = await driveFind(`name='${DATA_NAME}' and trashed=false`);
+    if (files.length) {
+      // Si hay varias, la que se pueda editar primero
+      files.sort((a, b) => (b.capabilities?.canEdit ? 1 : 0) - (a.capabilities?.canEdit ? 1 : 0));
+      const f = files[0];
+      state.dataFile = f; state.folderId = f.parents?.[0];
+      state.gal = await driveReadJson(f.id);
+      state.canEdit = !!f.capabilities?.canEdit;
+    } else {
+      busy();
+      if (!confirm('No encuentro ninguna galería compartida contigo.\n\n¿Quieres crear una nueva en tu Google Drive? (Si alguien de la familia ya la creó, pídele que te comparta la carpeta "' + FOLDER_NAME + '" y vuelve a entrar.)')) { logout(); return; }
+      busy('Creando la carpeta en tu Drive…');
+      const folder = await driveCreate({ name: FOLDER_NAME, mimeType: 'application/vnd.google-apps.folder', description: 'Fotos y fichas de la galería familiar. Compártela solo con la familia.' });
+      state.folderId = folder.id;
+      state.gal = { version: 1, titulo: 'Galería de la familia', creada: new Date().toISOString(), cuadros: [] };
+      const f = await driveCreate({ name: DATA_NAME, parents: [folder.id], mimeType: 'application/json' }, new Blob([JSON.stringify(state.gal)], { type: 'application/json' }));
+      state.dataFile = { id: f.id, parents: [folder.id] };
+      state.canEdit = true;
+      toast('Galería creada en tu Drive, carpeta «' + FOLDER_NAME + '»', 4500);
+    }
+    state.gal.cuadros ||= [];
+    enterApp();
+  } catch (e) {
+    console.error(e); showLoginError(e.message); logout(true);
+  } finally { busy(); }
+}
+function showLoginError(m) { const el = $('#loginErr'); el.textContent = m; el.classList.toggle('hidden', !m); }
+
+async function imageUrl(fileId) {
+  if (!fileId) return null;
+  if (state.urls.has(fileId)) return state.urls.get(fileId);
+  let url;
+  if (state.mode === 'demo') url = DEMO_IMG[fileId];
+  else {
+    const blob = await (await api(`${DRIVE}/${fileId}?alt=media&supportsAllDrives=true`)).blob();
+    url = URL.createObjectURL(blob);
+  }
+  state.urls.set(fileId, url);
+  return url;
+}
+
+function logout(silent) {
+  if (state.token && window.google?.accounts?.oauth2) google.accounts.oauth2.revoke(state.token, () => {});
+  for (const u of state.urls.values()) if (u?.startsWith('blob:')) URL.revokeObjectURL(u);
+  Object.assign(state, { token: null, tokenExp: 0, mode: null, urls: new Map(), dataFile: null, gal: { cuadros: [] }, canEdit: false, current: 0 });
+  sessionStorage.removeItem('gal-ok');
+  $$('.sheet').forEach(s => s.classList.remove('open'));
+  $('#app').classList.add('hidden'); $('#login').classList.remove('hidden');
+  $('.demo-tag')?.remove();
+  if (!silent) showLoginError('');
+}
+
+/* =================== Sala =================== */
+function parseSize(s) {
+  const m = String(s || '').replace(',', '.').match(/(\d+(?:\.\d+)?)\s*[x×*por]+\s*(\d+(?:\.\d+)?)/i);
+  return m ? { h: +m[1], w: +m[2] } : null;
+}
+function layoutSize(c) {
+  const vw = innerWidth, vh = innerHeight;
+  const wallH = vh * 0.8;
+  const mobile = vw <= 760;
+  const ar = (c.imagen?.w && c.imagen?.h) ? c.imagen.w / c.imagen.h : 0.8;
+  const real = parseSize(c.medidas);
+  let h;
+  if (real) {
+    const scale = (wallH * 0.6) / 80; // 80 cm de alto ≈ 60 % del muro
+    h = real.h * scale;
+  } else h = wallH * (ar > 1.3 ? 0.46 : 0.55);
+  const maxH = wallH * (mobile ? 0.5 : 0.66), minH = wallH * 0.26;
+  h = Math.max(minH, Math.min(maxH, h));
+  let w = h * ar;
+  const maxW = mobile ? vw * 0.78 : Math.min(vw * 0.62, 1100);
+  if (w > maxW) { w = maxW; h = w / ar; }
+  return { w: Math.round(w), h: Math.round(h) };
+}
+function renderHall() {
+  const hall = $('#hall');
+  $$('.bay,.empty', hall).forEach(n => n.remove());
+  const list = state.gal.cuadros;
+  $('#galTitle').textContent = state.gal.titulo || 'Galería de la familia';
+  $('#galSub').textContent = list.length ? `${list.length} ${list.length === 1 ? 'obra' : 'obras'}` : '';
+  document.title = state.gal.titulo || 'Galería de la familia';
+  $('#nav').classList.toggle('hidden', !list.length);
+  if (!list.length) {
+    hall.insertAdjacentHTML('beforeend', `<div class="empty"><div class="frame">La sala está vacía</div>
+      <p style="color:var(--ink2);max-width:340px;line-height:1.6">${state.canEdit ? 'Cuelga el primer cuadro: haz una foto y escribe lo que sepáis de él.' : 'Todavía no hay cuadros colgados.'}</p>
+      ${state.canEdit ? '<button class="btn solid" onclick="openEditor()">Añadir un cuadro</button>' : ''}</div>`);
+    return;
+  }
+  const mobile = innerWidth <= 760;
+  const frag = document.createDocumentFragment();
+  const edge = () => { const e = document.createElement('div'); e.className = 'bay edge'; return e; };
+  frag.appendChild(edge());
+  list.forEach((c, i) => {
+    const { w, h } = layoutSize(c);
+    const bay = document.createElement('div');
+    bay.className = 'bay'; bay.dataset.i = i;
+    bay.style.width = mobile ? '100vw' : Math.max(w + 190 + 34 + 220, innerWidth * 0.62) + 'px';
+    const fr = c.marco || 'sin';
+    bay.innerHTML = `<div class="spot"></div>
+      <div class="piece">
+        <div class="art f-${esc(fr)} loading" data-open="${i}">
+          <div class="canvas" style="width:${w}px;height:${h}px"><img alt="${esc(c.titulo)}"></div>
+        </div>
+        <div class="label" data-open="${i}">
+          <b>${esc(c.titulo || 'Sin título')}</b>
+          ${c.autor ? `<span class="who">${esc(c.autor)}</span><br>` : ''}
+          ${[c.anio, c.tecnica].filter(Boolean).map(esc).join(' · ')}
+          ${c.medidas ? `<br>${esc(c.medidas)} cm` : ''}
+          <br><span class="more">Ver ficha</span>
+        </div>
+      </div>`;
+    frag.appendChild(bay);
+  });
+  frag.appendChild(edge());
+  hall.appendChild(frag);
+  $$('[data-open]', hall).forEach(el => el.onclick = () => openDetail(+el.dataset.open));
+  loadVisible();
+}
+async function loadVisible() {
+  const list = state.gal.cuadros;
+  const order = [...list.keys()].sort((a, b) => Math.abs(a - state.current) - Math.abs(b - state.current));
+  let running = 0, k = 0;
+  await new Promise(done => {
+    const next = () => {
+      if (k >= order.length && !running) return done();
+      while (running < 3 && k < order.length) {
+        const i = order[k++]; running++;
+        const c = list[i];
+        imageUrl(c.imagen?.web || c.imagen?.original).then(url => {
+          const art = $(`.bay[data-i="${i}"] .art`);
+          if (art && url) {
+            const img = $('img', art);
+            if (!img.src) { img.onload = () => { img.classList.add('on'); art.classList.remove('loading'); }; img.src = url; }
+          }
+        }).catch(e => console.warn(e)).finally(() => { running--; next(); });
+      }
+    };
+    next();
+  });
+}
+function bays() { return $$('#hall .bay:not(.edge)'); }
+function goTo(i, smooth = true) {
+  const b = bays(); if (!b.length) return;
+  i = Math.max(0, Math.min(b.length - 1, i));
+  const el = b[i], hall = $('#hall');
+  hall.scrollTo({ left: el.offsetLeft - (hall.clientWidth - el.offsetWidth) / 2, behavior: smooth ? 'smooth' : 'auto' });
+  setCurrent(i);
+}
+function setCurrent(i) {
+  state.current = i;
+  const n = state.gal.cuadros.length;
+  $('#count').textContent = n ? `${i + 1} / ${n}` : '';
+  $('#prev').disabled = i <= 0; $('#next').disabled = i >= n - 1;
+}
+function onHallScroll() {
+  const hall = $('#hall'), mid = hall.scrollLeft + hall.clientWidth / 2;
+  let best = 0, bd = Infinity;
+  bays().forEach((b, i) => { const d = Math.abs(b.offsetLeft + b.offsetWidth / 2 - mid); if (d < bd) { bd = d; best = i; } });
+  if (best !== state.current) setCurrent(best);
+}
+function enterApp() {
+  $('#login').classList.add('hidden'); $('#app').classList.remove('hidden');
+  $('#btnAdd').classList.toggle('hidden', !state.canEdit);
+  if (state.mode === 'demo' && !$('.demo-tag')) document.body.insertAdjacentHTML('beforeend', '<div class="demo-tag">Demostración · nada se guarda</div>');
+  renderHall();
+  requestAnimationFrame(() => goTo(0, false));
+}
+
+/* =================== Ficha =================== */
+function openSheet(id) { $('#' + id).classList.add('open'); $('#' + id).scrollTop = 0; }
+function closeSheet(el) { el.classList.remove('open'); if (el.id === 'detail') $('#dView').classList.remove('zoom'); }
+$$('[data-close]').forEach(b => b.onclick = () => closeSheet(b.closest('.sheet')));
+
+async function openDetail(i) {
+  const c = state.gal.cuadros[i]; if (!c) return;
+  state.detailIdx = i;
+  const img = $('#dImg'); img.removeAttribute('src');
+  $('#dView').classList.remove('zoom');
+  const rows = [['Año', c.anio], ['Técnica', c.tecnica], ['Medidas', c.medidas && c.medidas + ' cm'], ['Dónde está', c.ubicacion], ['Procedencia', c.procedencia]].filter(r => r[1]);
+  const n = state.gal.cuadros.length;
+  $('#dText').innerHTML = `
+    <div class="kicker">Obra ${i + 1} de ${n}</div>
+    <h3>${esc(c.titulo || 'Sin título')}</h3>
+    <div class="artist">${esc(c.autor || 'Autor desconocido')}${c.anio ? ` <span>· ${esc(c.anio)}</span>` : ''}</div>
+    ${rows.length ? `<dl>${rows.map(r => `<dt>${r[0]}</dt><dd>${esc(r[1])}</dd>`).join('')}</dl>` : ''}
+    ${c.descripcion ? `<div class="prose">${paras(c.descripcion)}</div>` : ''}
+    ${c.ampliada ? `<h4>Sobre la obra y el autor</h4><div class="prose" style="font-size:18px">${paras(c.ampliada)}</div>` : ''}
+    ${c.fuentes?.length ? `<h4>Fuentes</h4><div class="sources">${c.fuentes.map(f => `<a href="${esc(f.url)}" target="_blank" rel="noopener noreferrer">${esc(f.titulo || f.url)}</a>`).join('<br>')}</div>` : ''}
+    ${!c.descripcion && !c.ampliada ? `<p style="color:var(--ink3);font-style:italic;font-family:var(--serif);font-size:19px">Todavía no hay descripción de este cuadro.</p>` : ''}
+    ${state.canEdit ? `<div class="actions"><button class="btn small" id="dEdit">Editar ficha</button></div>` : ''}
+    <div class="pager">
+      <button ${i <= 0 ? 'style="visibility:hidden"' : ''} id="dPrev">← ${esc(state.gal.cuadros[i - 1]?.titulo || '')}</button>
+      <button ${i >= n - 1 ? 'style="visibility:hidden"' : ''} id="dNext">${esc(state.gal.cuadros[i + 1]?.titulo || '')} →</button>
+    </div>`;
+  $('#dEdit') && ($('#dEdit').onclick = () => openEditor(c));
+  $('#dPrev').onclick = () => openDetail(i - 1);
+  $('#dNext').onclick = () => openDetail(i + 1);
+  openSheet('detail');
+  goTo(i, false);
+  const url = await imageUrl(c.imagen?.original || c.imagen?.web).catch(() => imageUrl(c.imagen?.web));
+  if (state.detailIdx === i && url) img.src = url;
+}
+$('#dView').addEventListener('click', e => {
+  const v = $('#dView');
+  if (!$('#dImg').src) return;
+  v.classList.toggle('zoom');
+  if (v.classList.contains('zoom')) panZoom(e);
+});
+function panZoom(e) {
+  const v = $('#dView'); if (!v.classList.contains('zoom')) return;
+  const r = v.getBoundingClientRect();
+  const x = ((e.clientX - r.left) / r.width) * 100, y = ((e.clientY - r.top) / r.height) * 100;
+  $('#dImg').style.transformOrigin = `${x}% ${y}%`;
+}
+$('#dView').addEventListener('mousemove', panZoom);
+
+/* =================== Índice =================== */
+function renderIndex() {
+  const q = $('#iSearch').value.trim().toLowerCase();
+  const list = state.gal.cuadros;
+  const ubic = [...new Set(list.map(c => c.ubicacion).filter(Boolean))];
+  $('#iSub').textContent = `${list.length} ${list.length === 1 ? 'obra' : 'obras'}${ubic.length ? ' · ' + ubic.join(', ') : ''}`;
+  const grid = $('#iGrid'); grid.innerHTML = '';
+  list.forEach((c, i) => {
+    const hay = [c.titulo, c.autor, c.ubicacion, c.tecnica, c.anio, c.descripcion].join(' ').toLowerCase();
+    if (q && !hay.includes(q)) return;
+    const d = document.createElement('div'); d.className = 'cell';
+    d.innerHTML = `<div class="thumb"><img alt=""></div><b>${esc(c.titulo || 'Sin título')}</b><span>${esc([c.autor, c.anio].filter(Boolean).join(', '))}</span>
+      ${state.canEdit && !q ? `<div class="order"><button class="btn small ghost" data-mv="-1" ${i === 0 ? 'disabled' : ''} title="Mover antes">←</button><button class="btn small ghost" data-mv="1" ${i === list.length - 1 ? 'disabled' : ''} title="Mover después">→</button></div>` : ''}`;
+    d.onclick = e => {
+      const mv = e.target.closest('[data-mv]');
+      if (mv) { e.stopPropagation(); return move(i, +mv.dataset.mv); }
+      closeSheet($('#index')); goTo(i); setTimeout(() => openDetail(i), 350);
+    };
+    grid.appendChild(d);
+    imageUrl(c.imagen?.web || c.imagen?.original).then(u => { if (u) $('img', d).src = u; }).catch(() => {});
+  });
+}
+$('#iSearch').oninput = renderIndex;
+async function move(i, dir) {
+  const list = state.gal.cuadros, j = i + dir;
+  [list[i], list[j]] = [list[j], list[i]];
+  renderIndex(); renderHall();
+  try { await saveGallery(g => { const a = g.cuadros.findIndex(x => x.id === list[j].id), b = g.cuadros.findIndex(x => x.id === list[i].id); if (a >= 0 && b >= 0) [g.cuadros[a], g.cuadros[b]] = [g.cuadros[b], g.cuadros[a]]; }); }
+  catch (e) { toast('No se pudo guardar el orden: ' + e.message, 4000); }
+}
+
+/* =================== Guardar =================== */
+// Lee la versión más reciente de Drive, aplica el cambio y la escribe (por si dos personas editan a la vez)
+async function saveGallery(mutator) {
+  if (state.mode === 'demo') { mutator(state.gal); return; }
+  const fresh = await driveReadJson(state.dataFile.id);
+  fresh.cuadros ||= [];
+  mutator(fresh);
+  fresh.actualizada = new Date().toISOString();
+  await driveWriteJson(state.dataFile.id, fresh);
+  state.gal = fresh;
+}
+
+/* =================== Formulario =================== */
+function setFrame(f) { state.frame = f; $$('#eFrames button').forEach(b => b.classList.toggle('on', b.dataset.f === f)); }
+$$('#eFrames button').forEach(b => b.onclick = () => setFrame(b.dataset.f));
+
+function openEditor(c) {
+  if (!state.canEdit) return;
+  state.editing = c || null; state.newPhoto = null; state.cropSrc = null; state.found = [];
+  const f = $('#eForm'); f.reset();
+  $('#eResults').innerHTML = '';
+  $('#eTitle').textContent = c ? 'Editar ficha' : 'Nuevo cuadro';
+  $('#eSave').textContent = c ? 'Guardar cambios' : 'Colgar en la galería';
+  $('#eDelete').classList.toggle('hidden', !c);
+  for (const k of ['titulo', 'autor', 'anio', 'tecnica', 'medidas', 'ubicacion', 'procedencia', 'descripcion', 'ampliada']) f.elements[k].value = c?.[k] || '';
+  setFrame(c?.marco || 'sin');
+  const pv = $('#ePv'); pv.textContent = 'Sin foto'; $('#eRecrop').classList.toggle('hidden', !c);
+  if (c) imageUrl(c.imagen?.web || c.imagen?.original).then(u => { if (u) pv.innerHTML = `<img src="${u}" alt="">`; });
+  closeSheet($('#detail'));
+  openSheet('editor');
+}
+$('#btnAdd').onclick = () => openEditor();
+
+/* =================== Recortar y enderezar (todo en este navegador) =================== */
+// La foto nunca sale del dispositivo durante el retoque: se procesa aquí con <canvas>.
+function solveLinear(A, b) {
+  const n = b.length;
+  for (let i = 0; i < n; i++) {
+    let p = i; for (let r = i + 1; r < n; r++) if (Math.abs(A[r][i]) > Math.abs(A[p][i])) p = r;
+    [A[i], A[p]] = [A[p], A[i]]; [b[i], b[p]] = [b[p], b[i]];
+    for (let r = i + 1; r < n; r++) { const f = A[r][i] / A[i][i]; for (let c = i; c < n; c++) A[r][c] -= f * A[i][c]; b[r] -= f * b[i]; }
+  }
+  const x = new Array(n);
+  for (let i = n - 1; i >= 0; i--) { let s = b[i]; for (let c = i + 1; c < n; c++) s -= A[i][c] * x[c]; x[i] = s / A[i][i]; }
+  return x;
+}
+// Homografía que lleva el rectángulo (0,0)-(W,H) a las 4 esquinas de la foto (sup-izq, sup-der, inf-der, inf-izq)
+function homography(W, H, q) {
+  const s = [[0, 0], [W, 0], [W, H], [0, H]], A = [], b = [];
+  for (let i = 0; i < 4; i++) {
+    const [u, v] = s[i], [x, y] = q[i];
+    A.push([u, v, 1, 0, 0, 0, -u * x, -v * x]); b.push(x);
+    A.push([0, 0, 0, u, v, 1, -u * y, -v * y]); b.push(y);
+  }
+  return solveLinear(A, b);
+}
+const pixCache = new WeakMap();
+function pixelsOf(bmp) {
+  if (pixCache.has(bmp)) return pixCache.get(bmp);
+  const cv = document.createElement('canvas'); cv.width = bmp.width; cv.height = bmp.height;
+  const g = cv.getContext('2d', { willReadFrequently: true }); g.drawImage(bmp, 0, 0);
+  const d = g.getImageData(0, 0, cv.width, cv.height); pixCache.set(bmp, d); return d;
+}
+function outSize(q, maxSide, aspect) {
+  const L = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1]);
+  let w = (L(q[0], q[1]) + L(q[3], q[2])) / 2, h = (L(q[0], q[3]) + L(q[1], q[2])) / 2;
+  if (aspect) { const area = w * h; w = Math.sqrt(area * aspect); h = w / aspect; }
+  const k = Math.min(1, maxSide / Math.max(w, h));
+  return [Math.max(2, Math.round(w * k)), Math.max(2, Math.round(h * k))];
+}
+function warp(bmp, q, maxSide, adj = {}, aspect) {
+  const src = pixelsOf(bmp), sw = src.width, sh = src.height, S = src.data;
+  const [W, H] = outSize(q, maxSide, aspect);
+  const h = homography(W, H, q);
+  const cv = document.createElement('canvas'); cv.width = W; cv.height = H;
+  const g = cv.getContext('2d'); const out = g.createImageData(W, H), O = out.data;
+  const br = 1 + (adj.luz || 0) / 100, ct = 1 + (adj.contraste || 0) / 100;
+  const lut = new Uint8ClampedArray(256);
+  for (let i = 0; i < 256; i++) lut[i] = ((i * br - 128) * ct + 128);
+  let o = 0;
+  for (let v = 0; v < H; v++) for (let u = 0; u < W; u++, o += 4) {
+    const z = h[6] * u + h[7] * v + 1;
+    let x = (h[0] * u + h[1] * v + h[2]) / z, y = (h[3] * u + h[4] * v + h[5]) / z;
+    x = Math.min(sw - 1.001, Math.max(0, x)); y = Math.min(sh - 1.001, Math.max(0, y));
+    const x0 = x | 0, y0 = y | 0, fx = x - x0, fy = y - y0;
+    const i00 = (y0 * sw + x0) * 4, i10 = i00 + 4, i01 = i00 + sw * 4, i11 = i01 + 4;
+    for (let c = 0; c < 3; c++) {
+      const top = S[i00 + c] + (S[i10 + c] - S[i00 + c]) * fx, bot = S[i01 + c] + (S[i11 + c] - S[i01 + c]) * fx;
+      O[o + c] = lut[(top + (bot - top) * fy) | 0];
+    }
+    O[o + 3] = 255;
+  }
+  g.putImageData(out, 0, 0);
+  return cv;
+}
+// Busca el cuadro en la foto: lo que se distingue del color de la pared alrededor
+function detectCorners(bmp) {
+  const n = 260, k = n / Math.max(bmp.width, bmp.height);
+  const w = Math.max(8, Math.round(bmp.width * k)), h = Math.max(8, Math.round(bmp.height * k));
+  const cv = document.createElement('canvas'); cv.width = w; cv.height = h;
+  const g = cv.getContext('2d', { willReadFrequently: true }); g.drawImage(bmp, 0, 0, w, h);
+  const D = g.getImageData(0, 0, w, h).data;
+  const band = Math.max(2, Math.round(Math.min(w, h) * 0.04)), border = [];
+  for (let y = 0; y < h; y++) for (let x = 0; x < w; x++)
+    if (x < band || y < band || x >= w - band || y >= h - band) { const i = (y * w + x) * 4; border.push([D[i], D[i + 1], D[i + 2]]); }
+  const med = [0, 1, 2].map(c => border.map(p => p[c]).sort((a, b) => a - b)[border.length >> 1]);
+  const dev = border.map(p => Math.hypot(p[0] - med[0], p[1] - med[1], p[2] - med[2])).sort((a, b) => a - b);
+  const thr = Math.max(28, dev[Math.floor(dev.length * 0.9)] * 1.6);
+  const m = new Uint8Array(w * h);
+  for (let i = 0; i < w * h; i++) m[i] = Math.hypot(D[i * 4] - med[0], D[i * 4 + 1] - med[1], D[i * 4 + 2] - med[2]) > thr ? 1 : 0;
+  // cierre morfológico sencillo para unir el cuadro
+  const dil = new Uint8Array(w * h);
+  for (let y = 1; y < h - 1; y++) for (let x = 1; x < w - 1; x++) { const i = y * w + x; dil[i] = m[i] | m[i - 1] | m[i + 1] | m[i - w] | m[i + w]; }
+  // mayor mancha conectada
+  const lab = new Int32Array(w * h); let best = 0, bestN = 0, id = 0;
+  for (let s = 0; s < w * h; s++) {
+    if (!dil[s] || lab[s]) continue;
+    id++; let cnt = 0; const st = [s]; lab[s] = id;
+    while (st.length) {
+      const i = st.pop(); cnt++; const x = i % w, y = (i / w) | 0;
+      for (const j of [x > 0 ? i - 1 : -1, x < w - 1 ? i + 1 : -1, y > 0 ? i - w : -1, y < h - 1 ? i + w : -1])
+        if (j >= 0 && dil[j] && !lab[j]) { lab[j] = id; st.push(j); }
+    }
+    if (cnt > bestN) { bestN = cnt; best = id; }
+  }
+  if (bestN < w * h * 0.06 || bestN > w * h * 0.97) return null;
+  let tl = [0, 0, Infinity], tr = [0, 0, -Infinity], br = [0, 0, -Infinity], bl = [0, 0, -Infinity];
+  for (let i = 0; i < w * h; i++) {
+    if (lab[i] !== best) continue;
+    const x = i % w, y = (i / w) | 0;
+    if (x + y < tl[2]) tl = [x, y, x + y];
+    if (x - y > tr[2]) tr = [x, y, x - y];
+    if (x + y > br[2]) br = [x, y, x + y];
+    if (y - x > bl[2]) bl = [x, y, y - x];
+  }
+  return [tl, tr, br, bl].map(p => [(p[0] + 0.5) / k, (p[1] + 0.5) / k]);
+}
+function defaultCorners(bmp, inset = 0.08) {
+  const W = bmp.width, H = bmp.height, a = W * inset, b = H * inset;
+  return [[a, b], [W - a, b], [W - a, H - b], [a, H - b]];
+}
+function sizeAspect() {
+  const s = parseSize($('#eForm').elements.medidas.value);
+  return s && s.w > 0 && s.h > 0 ? s.w / s.h : null;
+}
+
+const cropper = { bmp: null, pts: null, adj: { luz: 0, contraste: 0 }, drag: -1, done: null, view: null };
+function openCrop(bmp, pts, adj) {
+  Object.assign(cropper, { bmp, pts: pts.map(p => [...p]), adj: { luz: 0, contraste: 0, ...(adj || {}) }, drag: -1 });
+  $('#cLuz').value = cropper.adj.luz; $('#cCon').value = cropper.adj.contraste;
+  $('#cAspect').checked = !!sizeAspect(); $('#cAspectRow').classList.toggle('hidden', !sizeAspect());
+  $('#crop').classList.remove('hidden');
+  requestAnimationFrame(() => { drawCrop(); previewCrop(); });
+  return new Promise(res => cropper.done = res);
+}
+function closeCrop(result) { $('#crop').classList.add('hidden'); const d = cropper.done; cropper.done = null; d?.(result); }
+function drawCrop() {
+  const cv = $('#cCanvas'), box = $('#cStage').getBoundingClientRect(), dpr = devicePixelRatio || 1;
+  cv.width = box.width * dpr; cv.height = box.height * dpr; cv.style.width = box.width + 'px'; cv.style.height = box.height + 'px';
+  const { bmp, pts } = cropper, pad = 26;
+  const s = Math.min((box.width - pad * 2) / bmp.width, (box.height - pad * 2) / bmp.height);
+  const ox = (box.width - bmp.width * s) / 2, oy = (box.height - bmp.height * s) / 2;
+  cropper.view = { s, ox, oy };
+  const g = cv.getContext('2d'); g.setTransform(dpr, 0, 0, dpr, 0, 0);
+  g.clearRect(0, 0, box.width, box.height);
+  g.drawImage(bmp, ox, oy, bmp.width * s, bmp.height * s);
+  const P = pts.map(([x, y]) => [ox + x * s, oy + y * s]);
+  // oscurece lo que queda fuera
+  g.save(); g.fillStyle = 'rgba(20,20,18,.55)'; g.beginPath(); g.rect(ox, oy, bmp.width * s, bmp.height * s);
+  g.moveTo(...P[0]); P.slice(1).forEach(p => g.lineTo(...p)); g.closePath(); g.fill('evenodd'); g.restore();
+  g.strokeStyle = '#fff'; g.lineWidth = 1.5; g.beginPath(); g.moveTo(...P[0]); P.slice(1).forEach(p => g.lineTo(...p)); g.closePath(); g.stroke();
+  P.forEach((p, i) => { g.beginPath(); g.arc(p[0], p[1], i === cropper.drag ? 13 : 10, 0, 7); g.fillStyle = 'rgba(255,255,255,.25)'; g.fill(); g.lineWidth = 2; g.strokeStyle = '#fff'; g.stroke(); });
+}
+let pvTimer;
+function previewCrop() {
+  clearTimeout(pvTimer);
+  pvTimer = setTimeout(() => {
+    const out = warp(cropper.bmp, cropper.pts, 560, cropper.adj, $('#cAspect').checked ? sizeAspect() : null);
+    const pv = $('#cPreview'); pv.width = out.width; pv.height = out.height; pv.getContext('2d').drawImage(out, 0, 0);
+  }, 60);
+}
+function cropPoint(e) {
+  const r = $('#cCanvas').getBoundingClientRect(), { s, ox, oy } = cropper.view;
+  return [(e.clientX - r.left - ox) / s, (e.clientY - r.top - oy) / s, e.clientX - r.left, e.clientY - r.top];
+}
+function showLoupe(i, sx, sy) {
+  const L = $('#cLoupe'), g = L.getContext('2d'), [x, y] = cropper.pts[i], z = 70 / Math.max(1, cropper.view.s * 3.2) ;
+  const R = 70; L.width = L.height = R * 2;
+  g.clearRect(0, 0, R * 2, R * 2); g.save(); g.beginPath(); g.arc(R, R, R, 0, 7); g.clip();
+  g.drawImage(cropper.bmp, x - z, y - z, z * 2, z * 2, 0, 0, R * 2, R * 2);
+  g.strokeStyle = '#fff'; g.lineWidth = 1; g.beginPath(); g.moveTo(R, R - 14); g.lineTo(R, R + 14); g.moveTo(R - 14, R); g.lineTo(R + 14, R); g.stroke(); g.restore();
+  L.style.left = (sx < 180 ? sx + 40 : sx - 180) + 'px'; L.style.top = Math.max(8, sy - 170) + 'px'; L.classList.remove('hidden');
+}
+$('#cCanvas').addEventListener('pointerdown', e => {
+  const [x, y] = cropPoint(e), s = cropper.view.s, hit = (e.pointerType === 'touch' ? 38 : 24) / s;
+  let bi = -1, bd = Infinity;
+  cropper.pts.forEach((p, i) => { const d = Math.hypot(p[0] - x, p[1] - y); if (d < bd) { bd = d; bi = i; } });
+  if (bd > hit) return;
+  cropper.drag = bi; cropper.grab = [cropper.pts[bi][0] - x, cropper.pts[bi][1] - y];
+  e.target.setPointerCapture(e.pointerId); drawCrop();
+});
+$('#cCanvas').addEventListener('pointermove', e => {
+  if (cropper.drag < 0) return;
+  const [x, y, sx, sy] = cropPoint(e), b = cropper.bmp;
+  cropper.pts[cropper.drag] = [Math.max(0, Math.min(b.width, x + cropper.grab[0])), Math.max(0, Math.min(b.height, y + cropper.grab[1]))];
+  drawCrop(); showLoupe(cropper.drag, sx, sy);
+});
+const endDrag = () => { if (cropper.drag < 0) return; cropper.drag = -1; $('#cLoupe').classList.add('hidden'); drawCrop(); previewCrop(); };
+$('#cCanvas').addEventListener('pointerup', endDrag);
+$('#cCanvas').addEventListener('pointercancel', endDrag);
+$('#cAuto').onclick = () => { const p = detectCorners(cropper.bmp); if (!p) return toast('No he sabido encontrar el cuadro. Mueve las esquinas a mano.', 3500); cropper.pts = p; drawCrop(); previewCrop(); };
+$('#cFull').onclick = () => { cropper.pts = defaultCorners(cropper.bmp, 0); drawCrop(); previewCrop(); };
+$('#cLuz').oninput = e => { cropper.adj.luz = +e.target.value; previewCrop(); };
+$('#cCon').oninput = e => { cropper.adj.contraste = +e.target.value; previewCrop(); };
+$('#cAspect').onchange = previewCrop;
+$('#cCancel').onclick = () => closeCrop(null);
+$('#cOk').onclick = () => closeCrop({ pts: cropper.pts.map(p => [...p]), adj: { ...cropper.adj }, aspect: $('#cAspect').checked ? sizeAspect() : null });
+addEventListener('resize', () => { if (!$('#crop').classList.contains('hidden')) drawCrop(); });
+
+// Abre el recorte y prepara las dos versiones (alta resolución y sala)
+async function cropAndPrepare(bmp, startPts, adj, movil) {
+  const r = await openCrop(bmp, startPts, adj);
+  if (!r) return false;
+  busy('Enderezando el cuadro…');
+  await new Promise(res => setTimeout(res, 30));
+  try {
+    const full = warp(bmp, r.pts, 3200, r.adj, r.aspect);
+    const fullBlob = await new Promise(res => full.toBlob(res, 'image/jpeg', 0.92));
+    const k = Math.min(1, 2000 / Math.max(full.width, full.height));
+    const sm = document.createElement('canvas'); sm.width = Math.round(full.width * k); sm.height = Math.round(full.height * k);
+    sm.getContext('2d').drawImage(full, 0, 0, sm.width, sm.height);
+    const webBlob = await new Promise(res => sm.toBlob(res, 'image/jpeg', 0.86));
+    state.newPhoto = {
+      movil, full: fullBlob, web: webBlob, w: full.width, h: full.height,
+      esquinas: r.pts.map(([x, y]) => [+(x / bmp.width).toFixed(5), +(y / bmp.height).toFixed(5)]), ajustes: r.adj,
+    };
+    $('#ePv').innerHTML = `<img src="${URL.createObjectURL(webBlob)}" alt="">`;
+    $('#eRecrop').classList.remove('hidden');
+    state.cropSrc = { bmp, movil };
+    return true;
+  } finally { busy(); }
+}
+$('#eFile').onchange = async e => {
+  const file = e.target.files[0]; e.target.value = ''; if (!file) return;
+  let bmp;
+  try { busy('Abriendo la foto…'); bmp = await createImageBitmap(file); }
+  catch { busy(); return toast('No pude leer esa imagen. Prueba con una foto JPG o PNG.', 4000); }
+  busy();
+  await cropAndPrepare(bmp, detectCorners(bmp) || defaultCorners(bmp), null, file);
+};
+$('#eRecrop').onclick = async () => {
+  try {
+    if (!state.cropSrc) {
+      const im = state.editing?.imagen; if (!im) return;
+      busy('Abriendo la foto del móvil…');
+      const url = await imageUrl(im.movil || im.original);
+      const bmp = await createImageBitmap(await (await fetch(url)).blob());
+      busy();
+      const pts = im.movil && im.esquinas ? im.esquinas.map(([x, y]) => [x * bmp.width, y * bmp.height]) : defaultCorners(bmp, 0);
+      state.cropSrc = { bmp, movil: null, pts, adj: im.movil ? im.ajustes : null };
+    }
+    const c = state.cropSrc, pts = state.newPhoto?.esquinas ? state.newPhoto.esquinas.map(([x, y]) => [x * c.bmp.width, y * c.bmp.height]) : c.pts;
+    await cropAndPrepare(c.bmp, pts, state.newPhoto?.ajustes || c.adj, c.movil);
+  } catch (err) { busy(); toast('No pude abrir la foto: ' + err.message, 4000); }
+};
+
+$('#eForm').onsubmit = async e => {
+  e.preventDefault();
+  const f = e.target, v = k => f.elements[k].value.trim();
+  const editing = state.editing;
+  if (!editing && !state.newPhoto) return toast('Falta la foto del cuadro');
+  const entry = {
+    id: editing?.id || uid(),
+    titulo: v('titulo'), autor: v('autor'), anio: v('anio'), tecnica: v('tecnica'), medidas: v('medidas'),
+    ubicacion: v('ubicacion'), procedencia: v('procedencia'), descripcion: v('descripcion'), ampliada: v('ampliada'),
+    marco: state.frame,
+    fuentes: mergeSources(editing?.fuentes || [], state.found.filter(x => x.used).map(x => ({ titulo: x.fuente, url: x.url }))),
+    imagen: editing?.imagen || null,
+    creado: editing?.creado || new Date().toISOString(),
+  };
+  const oldImg = editing?.imagen;
+  try {
+    if (state.newPhoto) {
+      busy('Subiendo la foto a vuestro Drive…');
+      const p = state.newPhoto, base = (entry.titulo || 'cuadro').replace(/[\\/:*?"<>|]/g, '').slice(0, 60);
+      if (state.mode === 'demo') {
+        const o = 'demo-' + uid(); DEMO_IMG[o] = URL.createObjectURL(p.full);
+        const wv = 'demo-' + uid(); DEMO_IMG[wv] = URL.createObjectURL(p.web);
+        let mv = oldImg?.movil; if (p.movil) { mv = 'demo-' + uid(); DEMO_IMG[mv] = URL.createObjectURL(p.movil); }
+        entry.imagen = { movil: mv, original: o, web: wv, w: p.w, h: p.h, esquinas: p.esquinas, ajustes: p.ajustes };
+      } else {
+        const ext = ((p.movil?.name || '').split('.').pop() || 'jpg').toLowerCase();
+        const [mv, orig, web] = await Promise.all([
+          p.movil ? driveCreate({ name: `${base} (foto del móvil).${ext}`, parents: [state.folderId] }, p.movil) : Promise.resolve({ id: oldImg?.movil }),
+          driveCreate({ name: `${base} (recortado).jpg`, parents: [state.folderId] }, p.full),
+          driveCreate({ name: `${base} (sala).jpg`, parents: [state.folderId] }, p.web),
+        ]);
+        entry.imagen = { movil: mv.id || null, original: orig.id, web: web.id, w: p.w, h: p.h, esquinas: p.esquinas, ajustes: p.ajustes };
+      }
+    }
+    busy('Guardando la ficha…');
+    await saveGallery(g => {
+      const k = g.cuadros.findIndex(x => x.id === entry.id);
+      if (k >= 0) g.cuadros[k] = entry; else g.cuadros.push(entry);
+    });
+    if (state.newPhoto && oldImg && state.mode === 'drive') { for (const k of ['movil', 'original', 'web']) if (oldImg[k] && oldImg[k] !== entry.imagen[k]) driveTrash(oldImg[k]); }
+    closeSheet($('#editor'));
+    renderHall();
+    const idx = state.gal.cuadros.findIndex(x => x.id === entry.id);
+    requestAnimationFrame(() => goTo(idx, !editing));
+    toast(editing ? 'Ficha guardada' : 'Cuadro colgado');
+  } catch (err) { console.error(err); toast('No se pudo guardar: ' + err.message, 5000); }
+  finally { busy(); }
+};
+function mergeSources(a, b) { const seen = new Set(); return [...a, ...b].filter(s => s?.url && !seen.has(s.url) && seen.add(s.url)); }
+
+$('#eDelete').onclick = async () => {
+  const c = state.editing; if (!c) return;
+  if (!confirm(`¿Quitar «${c.titulo}» de la galería?\n\nLas fotos irán a la papelera de Drive, de donde se pueden recuperar durante 30 días.`)) return;
+  try {
+    busy('Quitando el cuadro…');
+    await saveGallery(g => { g.cuadros = g.cuadros.filter(x => x.id !== c.id); });
+    if (state.mode === 'drive' && c.imagen) for (const k of ['movil', 'original', 'web']) if (c.imagen[k]) driveTrash(c.imagen[k]);
+    closeSheet($('#editor')); renderHall(); goTo(Math.min(state.current, state.gal.cuadros.length - 1), false);
+    toast('Cuadro quitado');
+  } catch (err) { toast('No se pudo quitar: ' + err.message, 5000); }
+  finally { busy(); }
+};
+
+/* =================== Investigar en internet =================== */
+async function wikiSearch(lang, q, limit = 4) {
+  const u = `https://${lang}.wikipedia.org/w/api.php?action=query&list=search&srsearch=${encodeURIComponent(q)}&srlimit=${limit}&format=json&origin=*`;
+  const r = await fetch(u); if (!r.ok) return [];
+  return ((await r.json()).query?.search || []).map(s => s.title);
+}
+async function wikiSummary(lang, title) {
+  const r = await fetch(`https://${lang}.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(title.replace(/ /g, '_'))}`);
+  if (!r.ok) return null;
+  const j = await r.json();
+  if (j.type === 'disambiguation' || !j.extract) return null;
+  return { titulo: j.title, texto: j.extract, url: j.content_urls?.desktop?.page, img: j.thumbnail?.source, desc: j.description, lang };
+}
+$('#eSearch').onclick = async () => {
+  const f = $('#eForm'), titulo = f.elements.titulo.value.trim(), autor = f.elements.autor.value.trim();
+  if (!titulo && !autor) return toast('Escribe al menos el título o el autor');
+  const box = $('#eResults');
+  box.innerHTML = '<div style="font-size:13px;color:var(--ink2)">Buscando en Wikipedia…</div>';
+  const queries = [];
+  if (autor && titulo) queries.push(['es', `${titulo} ${autor}`, 2]);
+  if (autor) queries.push(['es', autor + ' pintor', 2], ['es', autor, 1]);
+  if (titulo && !autor) queries.push(['es', titulo + ' cuadro', 3]);
+  try {
+    let titles = [];
+    for (const [l, q, n] of queries) for (const t of await wikiSearch(l, q, n)) if (!titles.some(x => x[1] === t)) titles.push([l, t]);
+    if (!titles.length && autor) for (const t of await wikiSearch('en', autor + ' painter', 2)) titles.push(['en', t]);
+    const sums = (await Promise.all(titles.slice(0, 5).map(([l, t]) => wikiSummary(l, t).catch(() => null)))).filter(Boolean);
+    state.found = sums.map(s => ({ ...s, fuente: `Wikipedia${s.lang === 'en' ? ' (inglés)' : ''}: ${s.titulo}` }));
+    if (!state.found.length) {
+      box.innerHTML = `<div style="font-size:13px;color:var(--ink2);line-height:1.6">No he encontrado nada en Wikipedia. Es normal con pintores poco conocidos o cuadros de familia: escribe lo que sepáis, o pide a Claude que investigue el cuadro más a fondo.</div>`;
+      return;
+    }
+    box.innerHTML = state.found.map((s, i) => `<label class="result"><input type="checkbox" data-k="${i}">
+        ${s.img ? `<img src="${esc(s.img)}" alt="" referrerpolicy="no-referrer">` : ''}
+        <div><b>${esc(s.titulo)}</b>${s.desc ? `<em style="color:var(--ink2)">${esc(s.desc)}</em><br>` : ''}${esc(s.texto)}<small>${esc(s.fuente)}</small></div></label>`).join('')
+      + `<div><button type="button" class="btn small solid" id="eUse">Añadir lo marcado al texto</button></div>`;
+    $('#eUse').onclick = () => {
+      const pick = $$('#eResults input:checked').map(x => state.found[+x.dataset.k]);
+      if (!pick.length) return toast('Marca algún resultado');
+      const ta = f.elements.ampliada;
+      ta.value = [ta.value.trim(), ...pick.map(p => p.texto)].filter(Boolean).join('\n\n');
+      pick.forEach(p => p.used = true);
+      box.innerHTML = `<div style="font-size:13px;color:var(--ink2)">Añadido. Puedes retocar el texto abajo; las fuentes se guardan con la ficha.</div>`;
+    };
+  } catch (e) { box.innerHTML = `<div style="font-size:13px;color:#b4413a">No se pudo buscar: ${esc(e.message)}</div>`; }
+};
+
+/* =================== Demostración =================== */
+const DEMO_IMG = {};
+function paintDemo(seed, w, h, kind) {
+  const cv = document.createElement('canvas'); cv.width = w; cv.height = h;
+  const g = cv.getContext('2d');
+  let s = seed; const rnd = () => (s = (s * 16807) % 2147483647) / 2147483647;
+  if (kind === 'mar') {
+    let gr = g.createLinearGradient(0, 0, 0, h * .55); gr.addColorStop(0, '#c9d6dc'); gr.addColorStop(1, '#eee3cf');
+    g.fillStyle = gr; g.fillRect(0, 0, w, h);
+    gr = g.createLinearGradient(0, h * .55, 0, h); gr.addColorStop(0, '#4f7380'); gr.addColorStop(1, '#22414c');
+    g.fillStyle = gr; g.fillRect(0, h * .55, w, h);
+    g.fillStyle = '#7d6f57'; g.beginPath(); g.moveTo(w * .55, h * .56); g.quadraticCurveTo(w * .8, h * .25, w, h * .3); g.lineTo(w, h * .62); g.closePath(); g.fill();
+    for (let i = 0; i < 260; i++) { g.fillStyle = `rgba(255,255,255,${rnd() * .35})`; g.fillRect(rnd() * w, h * .56 + rnd() * h * .44, 6 + rnd() * 30, 2); }
+    g.fillStyle = '#f6efe0'; g.beginPath(); g.arc(w * .25, h * .28, h * .06, 0, 7); g.fill();
+  } else if (kind === 'flores') {
+    g.fillStyle = '#2c2a26'; g.fillRect(0, 0, w, h);
+    g.fillStyle = '#8b6b48'; g.fillRect(w * .38, h * .55, w * .24, h * .32);
+    g.fillStyle = '#5d4a33'; g.fillRect(0, h * .87, w, h * .13);
+    const cols = ['#d8a03c', '#c4492e', '#ece3cf', '#9c2f3a', '#e9c46a'];
+    for (let i = 0; i < 26; i++) {
+      const x = w * (.22 + rnd() * .56), y = h * (.12 + rnd() * .42), r = w * (.03 + rnd() * .05);
+      g.fillStyle = '#3f5a36'; g.fillRect(x - 1, y, 2, h * .55 - y);
+      g.fillStyle = cols[i % cols.length]; g.beginPath(); g.arc(x, y, r, 0, 7); g.fill();
+      g.fillStyle = 'rgba(0,0,0,.18)'; g.beginPath(); g.arc(x + r * .3, y + r * .3, r * .5, 0, 7); g.fill();
+    }
+  } else if (kind === 'abstracto') {
+    g.fillStyle = '#efe8da'; g.fillRect(0, 0, w, h);
+    const cols = ['#1f3b57', '#c8553d', '#f2c14e', '#2b2b2b', '#8aa29e'];
+    for (let i = 0; i < 9; i++) { g.fillStyle = cols[i % 5]; g.globalAlpha = .85; g.fillRect(rnd() * w * .8, rnd() * h * .8, w * (.1 + rnd() * .35), h * (.06 + rnd() * .3)); }
+    g.globalAlpha = 1; g.strokeStyle = '#1d1c1a'; g.lineWidth = 6; g.beginPath(); g.arc(w * .62, h * .4, w * .18, 0, 7); g.stroke();
+  } else if (kind === 'retrato') {
+    let gr = g.createRadialGradient(w * .5, h * .35, 10, w * .5, h * .4, h * .7); gr.addColorStop(0, '#6b5a43'); gr.addColorStop(1, '#1f1a14');
+    g.fillStyle = gr; g.fillRect(0, 0, w, h);
+    g.fillStyle = '#1a1714'; g.beginPath(); g.ellipse(w * .5, h * .95, w * .42, h * .38, 0, 0, 7); g.fill();
+    g.fillStyle = '#d6b18f'; g.beginPath(); g.ellipse(w * .5, h * .4, w * .17, h * .16, 0, 0, 7); g.fill();
+    g.fillStyle = '#2a201a'; g.beginPath(); g.ellipse(w * .5, h * .3, w * .19, h * .1, 0, Math.PI, 0); g.fill();
+    g.fillStyle = '#efe6d6'; g.beginPath(); g.moveTo(w * .4, h * .6); g.lineTo(w * .5, h * .7); g.lineTo(w * .6, h * .6); g.fill();
+  } else {
+    let gr = g.createLinearGradient(0, 0, 0, h); gr.addColorStop(0, '#e6d8b8'); gr.addColorStop(.5, '#f2e9d6'); gr.addColorStop(.52, '#9aa56b'); gr.addColorStop(1, '#5d6b3b');
+    g.fillStyle = gr; g.fillRect(0, 0, w, h);
+    g.fillStyle = '#8d9a76'; g.beginPath(); g.moveTo(0, h * .5); for (let x = 0; x <= w; x += w / 8) g.lineTo(x, h * (.38 + rnd() * .1)); g.lineTo(w, h * .52); g.lineTo(0, h * .52); g.fill();
+    for (let i = 0; i < 14; i++) { const x = rnd() * w, y = h * (.56 + rnd() * .3); g.fillStyle = '#3e4a26'; g.beginPath(); g.arc(x, y, 8 + rnd() * 26, 0, 7); g.fill(); }
+    g.fillStyle = '#b9ab8a'; g.fillRect(w * .62, h * .46, w * .1, h * .07); g.fillStyle = '#8f4a33'; g.beginPath(); g.moveTo(w * .6, h * .46); g.lineTo(w * .67, h * .41); g.lineTo(w * .74, h * .46); g.fill();
+  }
+  // textura de pincel
+  for (let i = 0; i < 1400; i++) { g.fillStyle = `rgba(${rnd() > .5 ? '255,255,255' : '0,0,0'},${rnd() * .05})`; g.fillRect(rnd() * w, rnd() * h, 2 + rnd() * 10, 1 + rnd() * 2); }
+  return new Promise(r => cv.toBlob(b => r(URL.createObjectURL(b)), 'image/jpeg', .9));
+}
+async function startDemo() {
+  state.mode = 'demo'; state.canEdit = true;
+  const items = [
+    ['mar', 900, 620, { titulo: 'Marina con faro', autor: 'Pintor anónimo asturiano', anio: 'hacia 1950', tecnica: 'Óleo sobre lienzo', medidas: '54 × 81', ubicacion: 'Salón', procedencia: 'Herencia de la abuela', marco: 'dorado', descripcion: 'Siempre estuvo encima de la chimenea de la casa del pueblo. La abuela decía que era el faro que se veía desde su ventana.' }],
+    ['flores', 640, 800, { titulo: 'Bodegón de flores', autor: 'M. Sanz', anio: '1978', tecnica: 'Óleo sobre tabla', medidas: '50 × 40', ubicacion: 'Comedor', marco: 'madera', descripcion: 'Comprado en una feria de arte en Madrid.' }],
+    ['abstracto', 800, 800, { titulo: 'Composición en azul y rojo', autor: 'Elena Ruiz', anio: '2004', tecnica: 'Acrílico sobre lienzo', medidas: '100 × 100', ubicacion: 'Despacho', marco: 'sin', descripcion: 'Regalo de una amiga de la familia.' }],
+    ['retrato', 600, 780, { titulo: 'Retrato del bisabuelo', autor: 'Desconocido', anio: '1921', tecnica: 'Óleo sobre lienzo', medidas: '70 × 55', ubicacion: 'Pasillo', marco: 'negro' }],
+    ['campo', 900, 640, { titulo: 'Campos de Castilla', autor: 'J. Herrero', anio: '1989', tecnica: 'Acuarela', medidas: '30 × 42', ubicacion: 'Dormitorio', marco: 'blanco', descripcion: 'Una de las primeras acuarelas que compraron los padres.' }],
+  ];
+  busy('Preparando la demostración…');
+  state.gal = { titulo: 'Galería de la familia', cuadros: [] };
+  for (const [k, w, h, meta] of items) {
+    const id = 'demo-' + k; DEMO_IMG[id] = await paintDemo(w * 7 + h, w, h, k);
+    state.gal.cuadros.push({ id: uid(), ...meta, imagen: { web: id, original: id, w, h }, fuentes: [] });
+  }
+  busy();
+  enterApp();
+}
+
+/* =================== Eventos =================== */
+$('#btnLogin').onclick = () => {
+  showLoginError('');
+  if (!GOOGLE_CLIENT_ID) return showLoginError('Falta configurar el acceso de Google (GOOGLE_CLIENT_ID al principio de index.html). Mira el README. Mientras tanto puedes ver la demostración.');
+  startDrive();
+};
+$('#btnDemo').onclick = startDemo;
+$('#btnOut').onclick = () => logout();
+$('#btnIndex').onclick = () => { $('#iSearch').value = ''; renderIndex(); openSheet('index'); };
+$('#prev').onclick = () => goTo(state.current - 1);
+$('#next').onclick = () => goTo(state.current + 1);
+$('#hall').addEventListener('scroll', () => { cancelAnimationFrame(onHallScroll._r); onHallScroll._r = requestAnimationFrame(onHallScroll); }, { passive: true });
+// Rueda vertical del ratón = caminar por la sala
+$('#hall').addEventListener('wheel', e => {
+  if (Math.abs(e.deltaY) > Math.abs(e.deltaX) && !e.ctrlKey) {
+    e.preventDefault();
+    const now = Date.now(); if (now - (onHallScroll._w || 0) < 450) return;
+    onHallScroll._w = now; goTo(state.current + (e.deltaY > 0 ? 1 : -1));
+  }
+}, { passive: false });
+addEventListener('keydown', e => {
+  if (e.target.closest('input,textarea,select')) return;
+  const open = $('.sheet.open');
+  if (e.key === 'Escape' && open) return closeSheet(open);
+  if (open?.id === 'detail') {
+    if (e.key === 'ArrowRight' && state.detailIdx < state.gal.cuadros.length - 1) openDetail(state.detailIdx + 1);
+    if (e.key === 'ArrowLeft' && state.detailIdx > 0) openDetail(state.detailIdx - 1);
+    return;
+  }
+  if (open || $('#app').classList.contains('hidden')) return;
+  if (e.key === 'ArrowRight') goTo(state.current + 1);
+  if (e.key === 'ArrowLeft') goTo(state.current - 1);
+  if (e.key === 'Enter') openDetail(state.current);
+});
+let rT; addEventListener('resize', () => { clearTimeout(rT); rT = setTimeout(() => { if (state.mode) { const c = state.current; renderHall(); goTo(c, false); } }, 200); });
+
+</script>
+</body>
+</html>
