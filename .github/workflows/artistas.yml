@@ -1,0 +1,24 @@
+name: Catálogo de artistas
+on:
+  workflow_dispatch:
+  push:
+    paths: ['scripts/artistas.mjs', '.github/workflows/artistas.yml']
+  schedule:
+    - cron: '0 5 1 * *'   # el día 1 de cada mes
+permissions:
+  contents: write
+jobs:
+  artistas:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: node scripts/artistas.mjs
+      - name: Guardar si ha cambiado
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898099+github-actions[bot]@users.noreply.github.com"
+          git add datos/artistas.json
+          git diff --cached --quiet || (git commit -m "Catálogo de artistas actualizado" && git pull --rebase && git push)
