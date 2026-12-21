@@ -163,6 +163,37 @@ input,textarea,select{font:inherit;color:inherit}
 #index .search{width:100%;max-width:360px;padding:11px 16px;border:1px solid var(--line);border-radius:999px;background:#fff;margin-bottom:30px;outline:none}
 #index .search:focus{border-color:var(--ink3)}
 
+/* Lugares */
+#spaces .inner{max-width:1100px;margin:0 auto;padding:80px 28px 60px}
+#spaces h3{font-family:var(--serif);font-weight:400;font-size:40px;margin-bottom:6px}
+#spaces .sub{color:var(--ink2);font-size:14px;margin-bottom:34px}
+.spaces{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(260px,80vw),1fr));gap:22px}
+.space{text-align:left;background:#fff;padding:16px 16px 18px;box-shadow:0 0 0 1px var(--line);transition:box-shadow .2s}
+.space:hover,.space.on{box-shadow:0 0 0 1px var(--ink3),0 14px 26px -18px rgba(0,0,0,.35)}
+.space .covers{height:150px;background:var(--wall);display:flex;align-items:center;justify-content:center;gap:12px;padding:16px;margin-bottom:14px}
+.space .covers span{height:100%;flex:0 1 auto;display:flex;align-items:center}
+.space .covers img{max-height:100%;max-width:100%;box-shadow:0 6px 10px -6px rgba(0,0,0,.45)}
+.space b{display:block;font-size:15px;font-weight:600}
+.space small{display:block;color:var(--ink2);font-size:12.5px;margin-top:4px;line-height:1.5}
+.hint-sp{margin-top:30px;color:var(--ink3);font-size:13px;line-height:1.6;max-width:560px}
+#galSub{cursor:pointer}
+#galSub u{text-decoration:none;color:var(--accent);margin-left:6px}
+#index h5.group{font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--ink2);font-weight:500;margin:40px 0 18px;padding-bottom:10px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between}
+#index h5.group:first-child{margin-top:0}
+/* Artista */
+.suggest{position:relative;z-index:5;margin-top:-4px;background:#fff;border:1px solid var(--line);border-radius:10px;box-shadow:0 14px 28px -16px rgba(0,0,0,.3);max-height:320px;overflow:auto;text-transform:none;letter-spacing:0}
+.suggest button{display:block;width:100%;text-align:left;padding:10px 14px;border-bottom:1px solid var(--wall2);font-size:14px;color:var(--ink)}
+.suggest button:hover{background:var(--wall)}
+.suggest b{font-weight:500}
+.suggest i{font-style:normal;font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin-left:8px}
+.suggest small{display:block;color:var(--ink3);font-size:12px;margin-top:2px;font-weight:400}
+.artist-card{display:flex;gap:16px;align-items:center;margin-bottom:18px}
+.artist-card img{width:76px;height:96px;object-fit:cover;filter:grayscale(.2)}
+.artist-card b{display:block;font-size:17px;font-weight:600}
+.artist-card span{display:block;color:var(--ink2);font-size:13.5px;margin-top:2px}
+.artist-card em{display:block;color:var(--ink3);font-size:13px;margin-top:4px}
+#detail .bio .src{font-family:var(--sans);font-size:12px;margin-top:14px}
+#detail .bio .src a{color:var(--ink2)}
 /* Formulario */
 #editor .inner{max-width:880px;margin:0 auto;padding:76px 26px 90px}
 #editor h3{font-family:var(--serif);font-weight:400;font-size:38px;margin-bottom:26px}
@@ -259,6 +290,7 @@ input,textarea,select{font:inherit;color:inherit}
   <header id="topbar">
     <h2><span id="galTitle">Galería Torre de Hércules</span><small id="galSub"></small></h2>
     <div class="tools">
+      <button class="icon" id="btnSpaces" title="Lugares"><svg viewBox="0 0 24 24"><path d="M3.5 10.5 12 4l8.5 6.5V20h-6v-5h-5v5h-6z"/></svg></button>
       <button class="icon" id="btnIndex" title="Todos los cuadros"><svg viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="7" height="7"/><rect x="13.5" y="3.5" width="7" height="7"/><rect x="3.5" y="13.5" width="7" height="7"/><rect x="13.5" y="13.5" width="7" height="7"/></svg></button>
       <button class="icon hidden" id="btnAdd" title="Añadir un cuadro"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>
       <button class="icon" id="btnOut" title="Salir"><svg viewBox="0 0 24 24"><path d="M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3M10 16l-4-4 4-4M6 12h10"/></svg></button>
@@ -288,7 +320,18 @@ input,textarea,select{font:inherit;color:inherit}
     <h3>Todos los cuadros</h3>
     <div class="sub" id="iSub"></div>
     <input class="search" id="iSearch" placeholder="Buscar por título, autor, habitación…">
-    <div class="grid" id="iGrid"></div>
+    <div id="iGrid"></div>
+  </div>
+</section>
+
+<!-- Espacios -->
+<section class="sheet" id="spaces">
+  <button class="icon close" data-close title="Cerrar"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+  <div class="inner">
+    <h3>Lugares</h3>
+    <div class="sub" id="sSub"></div>
+    <div class="spaces" id="sGrid"></div>
+    <p class="hint-sp">Cada lugar es una sala de la galería: la casa de A Coruña, el piso de Madrid, la oficina… Se crean al poner el «Lugar» en la ficha de un cuadro.</p>
   </div>
 </section>
 
@@ -313,7 +356,8 @@ input,textarea,select{font:inherit;color:inherit}
       <label>Año<input name="anio" placeholder="1964, hacia 1900…"></label>
       <label>Técnica<input name="tecnica" placeholder="Óleo sobre lienzo" list="tecnicas"></label>
       <label>Medidas (alto × ancho, cm)<input name="medidas" placeholder="60 × 80"><span class="hint">Con las medidas, los cuadros se cuelgan a escala entre sí.</span></label>
-      <label>Dónde está<input name="ubicacion" placeholder="Salón, casa de Gijón…"></label>
+      <label>Lugar<input name="lugar" list="lugaresList" placeholder="Casa de A Coruña"><span class="hint">Cada lugar es una sala de la galería.</span></label>
+      <label>Habitación<input name="ubicacion" list="habitList" placeholder="Salón, despacho…"></label>
       <label>Procedencia<input name="procedencia" placeholder="Regalo de boda de los abuelos…"></label>
       <label class="full">Marco en la sala
         <div class="frames" id="eFrames">
@@ -342,6 +386,7 @@ input,textarea,select{font:inherit;color:inherit}
         </div>
       </div>
     </form>
+    <datalist id="lugaresList"></datalist><datalist id="habitList"></datalist>
     <datalist id="tecnicas"><option>Óleo sobre lienzo</option><option>Óleo sobre tabla</option><option>Acuarela</option><option>Acrílico sobre lienzo</option><option>Gouache</option><option>Pastel</option><option>Carboncillo</option><option>Grabado</option><option>Litografía</option><option>Serigrafía</option><option>Técnica mixta</option><option>Fotografía</option></datalist>
   </div>
 </section>
@@ -522,6 +567,34 @@ function logout(silent) {
   if (!silent) showLoginError('');
 }
 
+/* =================== Espacios =================== */
+const SIN_LUGAR = 'Sin lugar asignado';
+const lugarDe = c => (c.lugar || '').trim() || SIN_LUGAR;
+function lugares() {
+  const m = new Map();
+  for (const c of state.gal.cuadros) { const l = lugarDe(c); if (!m.has(l)) m.set(l, []); m.get(l).push(c); }
+  return [...m.entries()].map(([nombre, cuadros]) => ({ nombre, cuadros, habitaciones: [...new Set(cuadros.map(c => c.ubicacion).filter(Boolean))] }));
+}
+const vis = () => state.lugar ? state.gal.cuadros.filter(c => lugarDe(c) === state.lugar) : state.gal.cuadros;
+function setLugar(l) {
+  state.lugar = l; state.current = 0;
+  renderHall(); requestAnimationFrame(() => goTo(0, false));
+}
+function renderSpaces() {
+  const ls = lugares(), grid = $('#sGrid'); grid.innerHTML = '';
+  $('#sSub').textContent = `${state.gal.cuadros.length} obras en ${ls.length} ${ls.length === 1 ? 'lugar' : 'lugares'}`;
+  const card = (nombre, cuadros, extra, val) => {
+    const d = document.createElement('button'); d.className = 'space' + ((state.lugar || null) === val ? ' on' : '');
+    d.innerHTML = `<div class="covers">${cuadros.slice(0, 3).map(() => '<span><img alt=""></span>').join('') || '<span></span>'}</div>
+      <b>${esc(nombre)}</b><small>${cuadros.length} ${cuadros.length === 1 ? 'obra' : 'obras'}${extra ? ' · ' + esc(extra) : ''}</small>`;
+    d.onclick = () => { closeSheet($('#spaces')); setLugar(val); };
+    grid.appendChild(d);
+    cuadros.slice(0, 3).forEach((c, k) => imageUrl(c.imagen?.web || c.imagen?.original).then(u => { const im = $$('img', d)[k]; if (u && im) im.src = u; }).catch(() => {}));
+  };
+  ls.forEach(l => card(l.nombre, l.cuadros, l.habitaciones.join(', '), l.nombre));
+  if (ls.length > 1) card('Todas las obras', state.gal.cuadros, '', null);
+}
+
 /* =================== Sala =================== */
 function parseSize(s) {
   const m = String(s || '').replace(',', '.').match(/(\d+(?:\.\d+)?)\s*[x×*por]+\s*(\d+(?:\.\d+)?)/i);
@@ -548,9 +621,12 @@ function layoutSize(c) {
 function renderHall() {
   const hall = $('#hall');
   $$('.bay,.empty', hall).forEach(n => n.remove());
-  const list = state.gal.cuadros;
+  if (state.lugar && !state.gal.cuadros.some(c => lugarDe(c) === state.lugar)) state.lugar = null;
+  const list = vis();
   $('#galTitle').textContent = state.gal.titulo || 'Galería Torre de Hércules';
-  $('#galSub').textContent = list.length ? `${list.length} ${list.length === 1 ? 'obra' : 'obras'}` : '';
+  const nl = lugares().length;
+  $('#galSub').innerHTML = list.length ? `${state.lugar ? esc(state.lugar) + ' · ' : (nl > 1 ? 'Todos los lugares · ' : '')}${list.length} ${list.length === 1 ? 'obra' : 'obras'}${nl > 1 ? ' <u>cambiar</u>' : ''}` : '';
+  $('#btnSpaces').classList.toggle('hidden', nl < 2 && !state.canEdit);
   document.title = state.gal.titulo || 'Galería Torre de Hércules';
   $('#nav').classList.toggle('hidden', !list.length);
   if (!list.length) {
@@ -590,7 +666,7 @@ function renderHall() {
   loadVisible();
 }
 async function loadVisible() {
-  const list = state.gal.cuadros;
+  const list = vis();
   const order = [...list.keys()].sort((a, b) => Math.abs(a - state.current) - Math.abs(b - state.current));
   let running = 0, k = 0;
   await new Promise(done => {
@@ -621,7 +697,7 @@ function goTo(i, smooth = true) {
 }
 function setCurrent(i) {
   state.current = i;
-  const n = state.gal.cuadros.length;
+  const n = vis().length;
   $('#count').textContent = n ? `${i + 1} / ${n}` : '';
   $('#prev').disabled = i <= 0; $('#next').disabled = i >= n - 1;
 }
@@ -635,8 +711,10 @@ function enterApp() {
   $('#login').classList.add('hidden'); $('#app').classList.remove('hidden');
   $('#btnAdd').classList.toggle('hidden', !state.canEdit);
   if (state.mode === 'demo' && !$('.demo-tag')) document.body.insertAdjacentHTML('beforeend', '<div class="demo-tag">Demostración · nada se guarda</div>');
+  state.lugar = null;
   renderHall();
   requestAnimationFrame(() => goTo(0, false));
+  if (lugares().length > 1) { renderSpaces(); openSheet('spaces'); }
 }
 
 /* =================== Ficha =================== */
@@ -645,27 +723,29 @@ function closeSheet(el) { el.classList.remove('open'); if (el.id === 'detail') $
 $$('[data-close]').forEach(b => b.onclick = () => closeSheet(b.closest('.sheet')));
 
 async function openDetail(i) {
-  const c = state.gal.cuadros[i]; if (!c) return;
+  const V = vis(), c = V[i]; if (!c) return;
   state.detailIdx = i;
   const img = $('#dImg'); img.removeAttribute('src');
   $('#dView').classList.remove('zoom');
-  const rows = [['Año', c.anio], ['Técnica', c.tecnica], ['Medidas', c.medidas && c.medidas + ' cm'], ['Dónde está', c.ubicacion], ['Procedencia', c.procedencia]].filter(r => r[1]);
-  const n = state.gal.cuadros.length;
+  const rows = [['Año', c.anio], ['Técnica', c.tecnica], ['Medidas', c.medidas && c.medidas + ' cm'], ['Lugar', c.lugar], ['Habitación', c.ubicacion], ['Procedencia', c.procedencia]].filter(r => r[1]);
+  const n = V.length;
   $('#dText').innerHTML = `
-    <div class="kicker">Obra ${i + 1} de ${n}</div>
+    <div class="kicker">${state.lugar ? esc(state.lugar) + ' · ' : ''}Obra ${i + 1} de ${n}</div>
     <h3>${esc(c.titulo || 'Sin título')}</h3>
     <div class="artist">${esc(c.autor || 'Autor desconocido')}${c.anio ? ` <span>· ${esc(c.anio)}</span>` : ''}</div>
     ${rows.length ? `<dl>${rows.map(r => `<dt>${r[0]}</dt><dd>${esc(r[1])}</dd>`).join('')}</dl>` : ''}
     ${c.descripcion ? `<div class="prose">${paras(c.descripcion)}</div>` : ''}
     ${c.ampliada ? `<h4>Sobre la obra y el autor</h4><div class="prose" style="font-size:18px">${paras(c.ampliada)}</div>` : ''}
+    <div id="dArtist"></div>
     ${c.fuentes?.length ? `<h4>Fuentes</h4><div class="sources">${c.fuentes.map(f => `<a href="${esc(f.url)}" target="_blank" rel="noopener noreferrer">${esc(f.titulo || f.url)}</a>`).join('<br>')}</div>` : ''}
     ${!c.descripcion && !c.ampliada ? `<p style="color:var(--ink3);font-style:italic;font-family:var(--serif);font-size:19px">Todavía no hay descripción de este cuadro.</p>` : ''}
     ${state.canEdit ? `<div class="actions"><button class="btn small" id="dEdit">Editar ficha</button></div>` : ''}
     <div class="pager">
-      <button ${i <= 0 ? 'style="visibility:hidden"' : ''} id="dPrev">← ${esc(state.gal.cuadros[i - 1]?.titulo || '')}</button>
-      <button ${i >= n - 1 ? 'style="visibility:hidden"' : ''} id="dNext">${esc(state.gal.cuadros[i + 1]?.titulo || '')} →</button>
+      <button ${i <= 0 ? 'style="visibility:hidden"' : ''} id="dPrev">← ${esc(V[i - 1]?.titulo || '')}</button>
+      <button ${i >= n - 1 ? 'style="visibility:hidden"' : ''} id="dNext">${esc(V[i + 1]?.titulo || '')} →</button>
     </div>`;
   $('#dEdit') && ($('#dEdit').onclick = () => openEditor(c));
+  renderArtistBlock(c, $('#dArtist'));
   $('#dPrev').onclick = () => openDetail(i - 1);
   $('#dNext').onclick = () => openDetail(i + 1);
   openSheet('detail');
@@ -690,31 +770,37 @@ $('#dView').addEventListener('mousemove', panZoom);
 /* =================== Índice =================== */
 function renderIndex() {
   const q = $('#iSearch').value.trim().toLowerCase();
-  const list = state.gal.cuadros;
-  const ubic = [...new Set(list.map(c => c.ubicacion).filter(Boolean))];
-  $('#iSub').textContent = `${list.length} ${list.length === 1 ? 'obra' : 'obras'}${ubic.length ? ' · ' + ubic.join(', ') : ''}`;
-  const grid = $('#iGrid'); grid.innerHTML = '';
-  list.forEach((c, i) => {
-    const hay = [c.titulo, c.autor, c.ubicacion, c.tecnica, c.anio, c.descripcion].join(' ').toLowerCase();
-    if (q && !hay.includes(q)) return;
-    const d = document.createElement('div'); d.className = 'cell';
-    d.innerHTML = `<div class="thumb"><img alt=""></div><b>${esc(c.titulo || 'Sin título')}</b><span>${esc([c.autor, c.anio].filter(Boolean).join(', '))}</span>
-      ${state.canEdit && !q ? `<div class="order"><button class="btn small ghost" data-mv="-1" ${i === 0 ? 'disabled' : ''} title="Mover antes">←</button><button class="btn small ghost" data-mv="1" ${i === list.length - 1 ? 'disabled' : ''} title="Mover después">→</button></div>` : ''}`;
-    d.onclick = e => {
-      const mv = e.target.closest('[data-mv]');
-      if (mv) { e.stopPropagation(); return move(i, +mv.dataset.mv); }
-      closeSheet($('#index')); goTo(i); setTimeout(() => openDetail(i), 350);
-    };
-    grid.appendChild(d);
-    imageUrl(c.imagen?.web || c.imagen?.original).then(u => { if (u) $('img', d).src = u; }).catch(() => {});
-  });
+  const ls = lugares();
+  $('#iSub').textContent = `${state.gal.cuadros.length} ${state.gal.cuadros.length === 1 ? 'obra' : 'obras'} · ${ls.map(l => l.nombre).join(', ')}`;
+  const wrap = $('#iGrid'); wrap.innerHTML = '';
+  for (const l of ls) {
+    const hits = l.cuadros.filter(c => !q || [c.titulo, c.autor, c.lugar, c.ubicacion, c.tecnica, c.anio, c.descripcion].join(' ').toLowerCase().includes(q));
+    if (!hits.length) continue;
+    if (ls.length > 1) wrap.insertAdjacentHTML('beforeend', `<h5 class="group">${esc(l.nombre)}<span>${hits.length}</span></h5>`);
+    const grid = document.createElement('div'); grid.className = 'grid'; wrap.appendChild(grid);
+    hits.forEach((c, k) => {
+      const d = document.createElement('div'); d.className = 'cell';
+      d.innerHTML = `<div class="thumb"><img alt=""></div><b>${esc(c.titulo || 'Sin título')}</b><span>${esc([c.autor, c.anio].filter(Boolean).join(', '))}${c.ubicacion ? `<br>${esc(c.ubicacion)}` : ''}</span>
+        ${state.canEdit && !q ? `<div class="order"><button class="btn small ghost" data-mv="-1" ${k === 0 ? 'disabled' : ''} title="Mover antes">←</button><button class="btn small ghost" data-mv="1" ${k === hits.length - 1 ? 'disabled' : ''} title="Mover después">→</button></div>` : ''}`;
+      d.onclick = e => {
+        const mv = e.target.closest('[data-mv]');
+        if (mv) { e.stopPropagation(); return move(c, hits[k + +mv.dataset.mv]); }
+        closeSheet($('#index'));
+        if (state.lugar && state.lugar !== lugarDe(c)) { state.lugar = lugarDe(c); renderHall(); }
+        const i = vis().indexOf(c);
+        requestAnimationFrame(() => { goTo(i); setTimeout(() => openDetail(i), 350); });
+      };
+      grid.appendChild(d);
+      imageUrl(c.imagen?.web || c.imagen?.original).then(u => { if (u) $('img', d).src = u; }).catch(() => {});
+    });
+  }
 }
 $('#iSearch').oninput = renderIndex;
-async function move(i, dir) {
-  const list = state.gal.cuadros, j = i + dir;
-  [list[i], list[j]] = [list[j], list[i]];
-  renderIndex(); renderHall();
-  try { await saveGallery(g => { const a = g.cuadros.findIndex(x => x.id === list[j].id), b = g.cuadros.findIndex(x => x.id === list[i].id); if (a >= 0 && b >= 0) [g.cuadros[a], g.cuadros[b]] = [g.cuadros[b], g.cuadros[a]]; }); }
+async function move(a, b) {
+  if (!a || !b) return;
+  const swap = arr => { const i = arr.findIndex(x => x.id === a.id), j = arr.findIndex(x => x.id === b.id); if (i >= 0 && j >= 0) [arr[i], arr[j]] = [arr[j], arr[i]]; };
+  swap(state.gal.cuadros); renderIndex(); renderHall();
+  try { await saveGallery(g => swap(g.cuadros)); }
   catch (e) { toast('No se pudo guardar el orden: ' + e.message, 4000); }
 }
 
@@ -742,7 +828,12 @@ function openEditor(c) {
   $('#eTitle').textContent = c ? 'Editar ficha' : 'Nuevo cuadro';
   $('#eSave').textContent = c ? 'Guardar cambios' : 'Colgar en la galería';
   $('#eDelete').classList.toggle('hidden', !c);
-  for (const k of ['titulo', 'autor', 'anio', 'tecnica', 'medidas', 'ubicacion', 'procedencia', 'descripcion', 'ampliada']) f.elements[k].value = c?.[k] || '';
+  for (const k of ['titulo', 'autor', 'anio', 'tecnica', 'medidas', 'lugar', 'ubicacion', 'procedencia', 'descripcion', 'ampliada']) f.elements[k].value = c?.[k] || '';
+  if (!c && state.lugar && state.lugar !== SIN_LUGAR) f.elements.lugar.value = state.lugar;
+  const opts = a => [...new Set(a.filter(Boolean))].map(x => `<option value="${esc(x)}">`).join('');
+  $('#lugaresList').innerHTML = opts(state.gal.cuadros.map(x => x.lugar));
+  $('#habitList').innerHTML = opts(state.gal.cuadros.map(x => x.ubicacion));
+  state.artistaId = c?.artistaId || null;
   setFrame(c?.marco || 'sin');
   const pv = $('#ePv'); pv.textContent = 'Sin foto'; $('#eRecrop').classList.toggle('hidden', !c);
   if (c) imageUrl(c.imagen?.web || c.imagen?.original).then(u => { if (u) pv.innerHTML = `<img src="${u}" alt="">`; });
@@ -986,13 +1077,18 @@ $('#eRecrop').onclick = async () => {
 
 $('#eForm').onsubmit = async e => {
   e.preventDefault();
+  if (state.saving) return;
+  state.saving = true; document.activeElement?.blur();
+  try { await saveEntry(e); } finally { state.saving = false; }
+};
+async function saveEntry(e) {
   const f = e.target, v = k => f.elements[k].value.trim();
   const editing = state.editing;
   if (!editing && !state.newPhoto) return toast('Falta la foto del cuadro');
   const entry = {
     id: editing?.id || uid(),
     titulo: v('titulo'), autor: v('autor'), anio: v('anio'), tecnica: v('tecnica'), medidas: v('medidas'),
-    ubicacion: v('ubicacion'), procedencia: v('procedencia'), descripcion: v('descripcion'), ampliada: v('ampliada'),
+    lugar: v('lugar'), ubicacion: v('ubicacion'), artistaId: matchArtist(v('autor'))?.q || null, procedencia: v('procedencia'), descripcion: v('descripcion'), ampliada: v('ampliada'),
     marco: state.frame,
     fuentes: mergeSources(editing?.fuentes || [], state.found.filter(x => x.used).map(x => ({ titulo: x.fuente, url: x.url }))),
     imagen: editing?.imagen || null,
@@ -1026,12 +1122,13 @@ $('#eForm').onsubmit = async e => {
     if (state.newPhoto && oldImg && state.mode === 'drive') { for (const k of ['movil', 'original', 'web']) if (oldImg[k] && oldImg[k] !== entry.imagen[k]) driveTrash(oldImg[k]); }
     closeSheet($('#editor'));
     renderHall();
-    const idx = state.gal.cuadros.findIndex(x => x.id === entry.id);
+    if (state.lugar && state.lugar !== lugarDe(entry)) { state.lugar = lugarDe(entry); renderHall(); }
+    const idx = vis().findIndex(x => x.id === entry.id);
     requestAnimationFrame(() => goTo(idx, !editing));
     toast(editing ? 'Ficha guardada' : 'Cuadro colgado');
   } catch (err) { console.error(err); toast('No se pudo guardar: ' + err.message, 5000); }
   finally { busy(); }
-};
+}
 function mergeSources(a, b) { const seen = new Set(); return [...a, ...b].filter(s => s?.url && !seen.has(s.url) && seen.add(s.url)); }
 
 $('#eDelete').onclick = async () => {
@@ -1041,11 +1138,97 @@ $('#eDelete').onclick = async () => {
     busy('Quitando el cuadro…');
     await saveGallery(g => { g.cuadros = g.cuadros.filter(x => x.id !== c.id); });
     if (state.mode === 'drive' && c.imagen) for (const k of ['movil', 'original', 'web']) if (c.imagen[k]) driveTrash(c.imagen[k]);
-    closeSheet($('#editor')); renderHall(); goTo(Math.min(state.current, state.gal.cuadros.length - 1), false);
+    closeSheet($('#editor')); renderHall(); goTo(Math.min(state.current, vis().length - 1), false);
     toast('Cuadro quitado');
   } catch (err) { toast('No se pudo quitar: ' + err.message, 5000); }
   finally { busy(); }
 };
+
+/* =================== Catálogo de artistas (datos/artistas.json, de Wikidata) =================== */
+const norm = s => String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9ñ ]/g, ' ').replace(/\s+/g, ' ').trim();
+const ART = { list: null, byKey: new Map(), byQ: new Map(), loading: null };
+function loadArtists() {
+  if (ART.list) return Promise.resolve(ART.list);
+  return ART.loading ||= fetch('datos/artistas.json').then(r => r.ok ? r.json() : { artistas: [] }).then(j => {
+    ART.list = j.artistas || [];
+    for (const a of ART.list) {
+      a._k = norm([a.n, a.ng].filter(Boolean).join(' '));
+      ART.byQ.set(a.q, a);
+      for (const nm of [a.n, a.ng]) if (nm && !ART.byKey.has(norm(nm))) ART.byKey.set(norm(nm), a);
+    }
+    return ART.list;
+  }).catch(() => (ART.list = []));
+}
+function matchArtist(name) {
+  if (state.artistaId && ART.byQ.get(state.artistaId) && norm(ART.byQ.get(state.artistaId).n) === norm(name)) return ART.byQ.get(state.artistaId);
+  return ART.byKey.get(norm(name)) || null;
+}
+function searchArtists(q, n = 8) {
+  q = norm(q); if (q.length < 2 || !ART.list) return [];
+  const words = q.split(' '), out = [];
+  for (const a of ART.list) {
+    if (!words.every(w => a._k.includes(w))) continue;
+    const starts = a._k.split(' ').some(w => w.startsWith(words[0]));
+    out.push([a, (a.gal ? 2 : 0) + (starts ? 3 : 0) + (a.es || a.gl ? 1 : 0)]);
+  }
+  return out.sort((x, y) => y[1] - x[1]).slice(0, n).map(x => x[0]);
+}
+const vida = a => {
+  const p = (y, l) => [y != null ? (y < 0 ? -y + ' a. C.' : y) : '', l].filter(Boolean).join(', ');
+  const b = p(a.an, a.ln), d = p(a.am, a.lm);
+  return b || d ? `${b || '?'}${d ? ' – ' + d : ''}` : '';
+};
+// Sugerencias al escribir el autor
+(() => {
+  const inp = $('#eForm').elements.autor;
+  const box = document.createElement('div'); box.className = 'suggest hidden'; inp.after(box);
+  const hide = () => setTimeout(() => box.classList.add('hidden'), 150);
+  inp.addEventListener('focus', loadArtists);
+  inp.addEventListener('blur', hide);
+  inp.addEventListener('input', async () => {
+    state.artistaId = null;
+    await loadArtists();
+    const res = searchArtists(inp.value);
+    box.innerHTML = res.map(a => `<button type="button" data-q="${a.q}"><b>${esc(a.n)}</b>${a.gal ? '<i>Galicia</i>' : ''}<small>${esc([vida(a), a.d].filter(Boolean).join(' · '))}</small></button>`).join('');
+    box.classList.toggle('hidden', !res.length);
+  });
+  box.addEventListener('mousedown', e => e.preventDefault());
+  box.addEventListener('click', e => {
+    const b = e.target.closest('[data-q]'); if (!b) return;
+    const a = ART.byQ.get(b.dataset.q); inp.value = a.n; state.artistaId = a.q; box.classList.add('hidden');
+    toast(`${a.n}: datos del artista añadidos a la ficha`);
+  });
+})();
+// Biografía larga de Wikipedia (introducción completa), en gallego para los gallegos si existe
+async function wikiIntro(a) {
+  const tries = a.gal ? [['gl', a.gl], ['es', a.es]] : [['es', a.es], ['gl', a.gl]];
+  for (const [lang, title] of tries) {
+    if (!title) continue;
+    try {
+      const u = `https://${lang}.wikipedia.org/w/api.php?action=query&prop=extracts&exintro=1&explaintext=1&redirects=1&format=json&origin=*&titles=${encodeURIComponent(title)}`;
+      const j = await (await fetch(u)).json();
+      const pg = Object.values(j.query?.pages || {})[0];
+      if (pg?.extract?.length > 40) return { lang, title: pg.title, text: pg.extract, url: `https://${lang}.wikipedia.org/wiki/${encodeURIComponent(pg.title.replace(/ /g, '_'))}` };
+    } catch {}
+  }
+  return null;
+}
+async function renderArtistBlock(c, el) {
+  await loadArtists();
+  const a = (c.artistaId && ART.byQ.get(c.artistaId)) || matchArtist(c.autor);
+  if (!a || !el.isConnected) return;
+  const row = (t, v) => v?.length ? `<dt>${t}</dt><dd>${esc(Array.isArray(v) ? v.join(', ') : v)}</dd>` : '';
+  el.innerHTML = `<h4>El artista</h4>
+    <div class="artist-card">
+      ${a.img ? `<img src="https://commons.wikimedia.org/wiki/Special:FilePath/${encodeURIComponent(a.img)}?width=240" alt="" referrerpolicy="no-referrer" loading="lazy">` : ''}
+      <div><b>${esc(a.n)}</b><span>${esc(vida(a))}</span>${a.d ? `<em>${esc(a.d)}</em>` : ''}</div>
+    </div>
+    <dl>${row('Movimiento', a.mov)}${row('Géneros', a.gen)}${row('Otras facetas', a.ocup)}${row('Formación', a.form)}${row('Maestros', a.maes)}${row('Alumnos', a.alum)}${row('Premios', a.prem)}${row('Obras conocidas', a.obras)}${row('Obra en', a.museos)}</dl>
+    <div class="prose bio" style="font-size:17.5px"><p style="color:var(--ink3)">Buscando su biografía…</p></div>`;
+  const bio = await wikiIntro(a);
+  const b = $('.bio', el); if (!b) return;
+  b.innerHTML = bio ? paras(bio.text) + `<p class="src"><a href="${esc(bio.url)}" target="_blank" rel="noopener noreferrer">Wikipedia${bio.lang === 'gl' ? ' en galego' : ''}: ${esc(bio.title)}</a> · <a href="https://www.wikidata.org/wiki/${a.q}" target="_blank" rel="noopener noreferrer">Wikidata</a></p>` : '';
+}
 
 /* =================== Investigar en internet =================== */
 async function wikiSearch(lang, q, limit = 4) {
@@ -1073,8 +1256,13 @@ $('#eSearch').onclick = async () => {
     let titles = [];
     for (const [l, q, n] of queries) for (const t of await wikiSearch(l, q, n)) if (!titles.some(x => x[1] === t)) titles.push([l, t]);
     if (!titles.length && autor) for (const t of await wikiSearch('en', autor + ' painter', 2)) titles.push(['en', t]);
-    const sums = (await Promise.all(titles.slice(0, 5).map(([l, t]) => wikiSummary(l, t).catch(() => null)))).filter(Boolean);
-    state.found = sums.map(s => ({ ...s, fuente: `Wikipedia${s.lang === 'en' ? ' (inglés)' : ''}: ${s.titulo}` }));
+    await loadArtists();
+    const ma = matchArtist(autor);
+    const intro = ma ? await wikiIntro(ma) : null;
+    if (intro) titles = titles.filter(([l, t]) => t !== intro.title);
+    let sums = (await Promise.all(titles.slice(0, 5).map(([l, t]) => wikiSummary(l, t).catch(() => null)))).filter(Boolean);
+    if (intro) sums.unshift({ titulo: intro.title, texto: intro.text, url: intro.url, desc: [vida(ma), ma.d].filter(Boolean).join(' · '), lang: intro.lang });
+    state.found = sums.map(s => ({ ...s, fuente: `Wikipedia${s.lang === 'en' ? ' (inglés)' : s.lang === 'gl' ? ' (galego)' : ''}: ${s.titulo}` }));
     if (!state.found.length) {
       box.innerHTML = `<div style="font-size:13px;color:var(--ink2);line-height:1.6">No he encontrado nada en Wikipedia. Es normal con pintores poco conocidos o cuadros de familia: escribe lo que sepáis, o pide a Claude que investigue el cuadro más a fondo.</div>`;
       return;
@@ -1145,11 +1333,11 @@ function paintDemo(seed, w, h, kind) {
 async function startDemo() {
   state.mode = 'demo'; state.canEdit = true;
   const items = [
-    ['mar', 900, 620, { titulo: 'Marina con faro', autor: 'Pintor anónimo asturiano', anio: 'hacia 1950', tecnica: 'Óleo sobre lienzo', medidas: '54 × 81', ubicacion: 'Salón', procedencia: 'Herencia de la abuela', marco: 'dorado', descripcion: 'Siempre estuvo encima de la chimenea de la casa del pueblo. La abuela decía que era el faro que se veía desde su ventana.' }],
-    ['flores', 640, 800, { titulo: 'Bodegón de flores', autor: 'M. Sanz', anio: '1978', tecnica: 'Óleo sobre tabla', medidas: '50 × 40', ubicacion: 'Comedor', marco: 'madera', descripcion: 'Comprado en una feria de arte en Madrid.' }],
-    ['abstracto', 800, 800, { titulo: 'Composición en azul y rojo', autor: 'Elena Ruiz', anio: '2004', tecnica: 'Acrílico sobre lienzo', medidas: '100 × 100', ubicacion: 'Despacho', marco: 'sin', descripcion: 'Regalo de una amiga de la familia.' }],
-    ['retrato', 600, 780, { titulo: 'Retrato del bisabuelo', autor: 'Desconocido', anio: '1921', tecnica: 'Óleo sobre lienzo', medidas: '70 × 55', ubicacion: 'Pasillo', marco: 'negro' }],
-    ['campo', 900, 640, { titulo: 'Campos de Castilla', autor: 'J. Herrero', anio: '1989', tecnica: 'Acuarela', medidas: '30 × 42', ubicacion: 'Dormitorio', marco: 'blanco', descripcion: 'Una de las primeras acuarelas que compraron los padres.' }],
+    ['mar', 900, 620, { titulo: 'Marina con faro', autor: 'Pintor anónimo asturiano', anio: 'hacia 1950', tecnica: 'Óleo sobre lienzo', medidas: '54 × 81', lugar: 'Casa de A Coruña', ubicacion: 'Salón', procedencia: 'Herencia de la abuela', marco: 'dorado', descripcion: 'Siempre estuvo encima de la chimenea de la casa del pueblo. La abuela decía que era el faro que se veía desde su ventana.' }],
+    ['flores', 640, 800, { titulo: 'Bodegón de flores', autor: 'M. Sanz', anio: '1978', tecnica: 'Óleo sobre tabla', medidas: '50 × 40', lugar: 'Casa de A Coruña', ubicacion: 'Comedor', marco: 'madera', descripcion: 'Comprado en una feria de arte en Madrid.' }],
+    ['abstracto', 800, 800, { titulo: 'Composición en azul y rojo', autor: 'Elena Ruiz', anio: '2004', tecnica: 'Acrílico sobre lienzo', medidas: '100 × 100', lugar: 'Piso de Madrid', ubicacion: 'Despacho', marco: 'sin', descripcion: 'Regalo de una amiga de la familia.' }],
+    ['retrato', 600, 780, { titulo: 'Retrato del bisabuelo', autor: 'Desconocido', anio: '1921', tecnica: 'Óleo sobre lienzo', medidas: '70 × 55', lugar: 'Casa de A Coruña', ubicacion: 'Pasillo', marco: 'negro' }],
+    ['campo', 900, 640, { titulo: 'Campos de Castilla', autor: 'J. Herrero', anio: '1989', tecnica: 'Acuarela', medidas: '30 × 42', lugar: 'Piso de Madrid', ubicacion: 'Dormitorio', marco: 'blanco', descripcion: 'Una de las primeras acuarelas que compraron los padres.' }],
   ];
   busy('Preparando la demostración…');
   state.gal = { titulo: 'Galería Torre de Hércules', cuadros: [] };
@@ -1169,6 +1357,8 @@ $('#btnLogin').onclick = () => {
 };
 $('#btnDemo').onclick = startDemo;
 $('#btnOut').onclick = () => logout();
+$('#btnSpaces').onclick = () => { renderSpaces(); openSheet('spaces'); };
+$('#galSub').onclick = () => { if (lugares().length > 1) { renderSpaces(); openSheet('spaces'); } };
 $('#btnIndex').onclick = () => { $('#iSearch').value = ''; renderIndex(); openSheet('index'); };
 $('#prev').onclick = () => goTo(state.current - 1);
 $('#next').onclick = () => goTo(state.current + 1);
@@ -1186,7 +1376,7 @@ addEventListener('keydown', e => {
   const open = $('.sheet.open');
   if (e.key === 'Escape' && open) return closeSheet(open);
   if (open?.id === 'detail') {
-    if (e.key === 'ArrowRight' && state.detailIdx < state.gal.cuadros.length - 1) openDetail(state.detailIdx + 1);
+    if (e.key === 'ArrowRight' && state.detailIdx < vis().length - 1) openDetail(state.detailIdx + 1);
     if (e.key === 'ArrowLeft' && state.detailIdx > 0) openDetail(state.detailIdx - 1);
     return;
   }
