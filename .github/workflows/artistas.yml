@@ -2,11 +2,12 @@ name: Catálogo de artistas
 on:
   workflow_dispatch:
   push:
-    paths: ['scripts/artistas.mjs', '.github/workflows/artistas.yml']
+    paths: ['scripts/artistas.mjs']
   schedule:
     - cron: '0 5 1 * *'   # el día 1 de cada mes
 permissions:
   contents: write
+  pages: write
 jobs:
   artistas:
     runs-on: ubuntu-latest
@@ -21,4 +22,8 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898099+github-actions[bot]@users.noreply.github.com"
           git add datos/artistas.json
-          git diff --cached --quiet || (git commit -m "Catálogo de artistas actualizado" && git pull --rebase && git push)
+          git diff --cached --quiet || (git commit -m "Catálogo de artistas actualizado" && git pull --rebase && git push && echo "changed=1" >> "$GITHUB_ENV")
+      - name: Publicar la web con el catálogo nuevo
+        if: env.changed == '1'
+        env: { GH_TOKEN: '${{ github.token }}' }
+        run: gh api -X POST "repos/${{ github.repository }}/pages/builds" || true
